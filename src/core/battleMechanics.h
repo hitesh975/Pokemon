@@ -49,10 +49,13 @@ public:
     double getCrit(const Move& move) const;
     int GetRandomDamageModifier() const;
     void HandleStatusEffects(const Move& move, Pokemon& pokemon, bool which);
+    void HandleVolatileStatusEffects(const Move& move, Pokemon& pokemon);
 
     bool Pokemon1CanAttack = true;
     bool Pokemon2CanAttack = true;
     string StatusMessage = "someething is absolutely wrong (error 001)";
+    string SecondaryStatusMessage = "someething is absolutely wrong (error 002)";
+    std::vector<string> BattleLog;
 
 private:
     GameDataBase database;

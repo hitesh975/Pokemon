@@ -28,7 +28,8 @@ struct Pokemon {
     int currentHP;
 
     MoveEffect Status = MoveEffect::NONE;
-    VolatileStatus VolatileStatus = VolatileStatus::NONE;
+    VolatileStatus volatileStatus = VolatileStatus::NONE;
+    std::vector<VolatileStatus> volatileStatuses;
     int sleepTurns = 0;
 
     int attackStage = 0;

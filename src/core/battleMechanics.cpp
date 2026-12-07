@@ -285,6 +285,11 @@ bool isPrimaryStatusEffect(MoveEffect effect) {
         || effect == MoveEffect::SLEEP;
 }
 
+bool isVolatileStatusEffect(VolatileStatus status) {
+    return status != VolatileStatus::NONE;
+}
+
+
 void applyStatStageChange(Pokemon& pokemon, int& stage, int delta, const std::string& statName, std::string& statusMessage) {
     const int previousStage = stage;
     stage = std::clamp(stage + delta, -6, 6);
@@ -296,11 +301,12 @@ void applyStatStageChange(Pokemon& pokemon, int& stage, int delta, const std::st
 }
 }
 
+
 //status effects
 void TextBasedBattle::HandleStatusEffects(
     const Move& move,
     Pokemon& pokemon,
-    bool which //which pokemon
+    bool which
 ) {
     (void)which;
     StatusMessage.clear();
@@ -349,6 +355,99 @@ void TextBasedBattle::HandleStatusEffects(
 }
 
 
+
+
+//volatile effects
+void TextBasedBattle::HandleVolatileStatusEffects(
+    const Move& move,
+    Pokemon& pokemon
+) {
+    if (!isVolatileStatusEffect(move.volatileStatus)) {
+        return;
+    }
+
+    const bool alreadyActive =
+        std::find(pokemon.volatileStatuses.begin(), pokemon.volatileStatuses.end(), move.volatileStatus)
+        != pokemon.volatileStatuses.end();
+
+    if (!alreadyActive) {
+        pokemon.volatileStatuses.push_back(move.volatileStatus);
+    }
+
+    switch (move.volatileStatus) {
+        case VolatileStatus::CONFUSION:
+            std::uniform_int_distribution<int> distribution(1, 2);    
+            int randomNumber = distribution(generator);
+            if (randomNumber == 1) {
+                SecondaryStatusMessage = pokemon.speciesID + " is confused!" + "\n";
+                BattleLog.push_back(SecondaryStatusMessage);
+                SecondaryStatusMessage = "It hurt itself in its confusion!";
+                BattleLog.push_back(SecondaryStatusMessage);
+
+                int Damage = (2 * pokemon.level / 5 + 2) * 40 * pokemon.attackStage / pokemon.defenseStage / 50 + 2;
+            }
+            //DEOS NOT HANDLE REMOVING THE EFFECT 
+        case VolatileStatus::DROWSY:
+            SecondaryStatusMessage = pokemon.speciesID + " is drowsy!" + "\n";
+            BattleLog.push_back(SecondaryStatusMessage);
+ 
+            //DOES NOT HANDLE REMOVING THE EFFECT OR IMPLIMENT IT
+        case VolatileStatus::BIND:
+            SecondaryStatusMessage = pokemon.speciesID + " is bound!" + "\n";
+            BattleLog.push_back(SecondaryStatusMessage);
+
+            pokemon.currentHP -= pokemon.currentHP / 8;
+            //DOES NOT HANDLE REMOVING THE EFFECT AND CANT ESCAOE MECH
+        case VolatileStatus::CANT_ESCAPE:
+            //COMPLICAED
+        case VolatileStatus::CURSED:
+            //HELLA COMPLICATED
+        case VolatileStatus::EMBARGO:
+            //INSUFFICIENT MECHANICS ADDED
+        case VolatileStatus::ENCORE:
+            //LATER
+        case VolatileStatus::FLINCH:
+        case VolatileStatus::FUTURE_ATTACK:
+        case VolatileStatus::IDENTIFIED:
+        case VolatileStatus::LEECH_SEED:
+        case VolatileStatus::LOCKED_ON:
+        case VolatileStatus::MOVE_DISABLED:
+        case VolatileStatus::NIGHTMARE:
+        case VolatileStatus::TAUNTED:
+        case VolatileStatus::SPIKES:
+        case VolatileStatus::STEALTH_ROCK:
+        case VolatileStatus::TOXIC_SPIKES:
+        case VolatileStatus::STICKY_WEBS:
+        case VolatileStatus::CHARGING:
+        case VolatileStatus::CRITICAL_HIT_RATIO_BOOST:
+        case VolatileStatus::DESTINY_BOUND:
+        case VolatileStatus::ELECTRIC_BOOST:
+        case VolatileStatus::FLASH_FIRE:
+        case VolatileStatus::INGRAINED:
+        case VolatileStatus::LASER_FOCUS:
+        case VolatileStatus::MINIMIZED:
+        case VolatileStatus::RAMPAGING:
+        case VolatileStatus::RECHARGING:
+        case VolatileStatus::SEALING_OFF:
+        case VolatileStatus::SKY_HIGH:
+        case VolatileStatus::STOCKPILING:
+        case VolatileStatus::SUBMERGED:
+        case VolatileStatus::UNDERGROUND:
+        case VolatileStatus::UPROAR:
+        case VolatileStatus::LIGHT_SCREEN:
+        case VolatileStatus::AURORA_VIEL:
+        case VolatileStatus::REFLECT:
+        case VolatileStatus::SAFEGUARD:
+        case VolatileStatus::TAILWIND:
+        case VolatileStatus::FAIRY_LOCKED:
+        case VolatileStatus::JAW_LOCK:
+        case VolatileStatus::TRICK_ROOM:
+        case VolatileStatus::WONDER_ROOM:
+            break;
+        case VolatileStatus::NONE:
+            break;
+    }
+}
 
 
 
@@ -502,6 +601,17 @@ void TextBasedBattle::startBattle() {
                         cout << StatusMessage << endl;
                         StatusMessage.clear();
                     }
+                }
+            }
+
+            if (defender.currentHP > 0 && move.volatileStatus != VolatileStatus::NONE) {
+                bool effectApplied = move.volatileStatusChance >= 100;
+                if (!effectApplied && move.volatileStatusChance > 0) {
+                    std::uniform_int_distribution<int> distribution(1, 100);
+                    effectApplied = distribution(generator) <= move.volatileStatusChance;
+                }
+                if (effectApplied) {
+                    HandleVolatileStatusEffects(move, defender);
                 }
             }
         };
