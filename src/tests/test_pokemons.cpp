@@ -19,6 +19,7 @@ int main() {
 
     // Test 3: Check basic information
     assert(cindercub.name == "Cindercub");
+    assert(cindercub.nickname == cindercub.name);
 
     // Test 4: Check types
     assert(cindercub.types.size() == 1);

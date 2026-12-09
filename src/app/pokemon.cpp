@@ -3,6 +3,7 @@
 #include <string>
 #include <array>
 #include <nlohmann/json.hpp>
+#include "battleMechanics.h"
 #include "stats.h"
 
 using namespace std;
@@ -23,6 +24,7 @@ struct BattleState {
 };
 
 int main() {
-
+    TextBasedBattle battle;
+    battle.startBattle();
     return 0;
 }

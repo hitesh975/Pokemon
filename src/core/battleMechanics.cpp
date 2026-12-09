@@ -6,10 +6,17 @@
 #include <stdexcept>
 #include <random>
 #include <limits>
+#include <chrono>
+#include <thread>
 #include "moves.h"
 using namespace std;
 
 namespace {
+void pauseForUi() {
+    cout << "\n" << flush;
+    std::this_thread::sleep_for(std::chrono::milliseconds(650));
+}
+
 bool hasCategory(const Move& move, MoveCategory category) {
     return std::find(move.categories.begin(), move.categories.end(), category) != move.categories.end();
 }
@@ -149,7 +156,6 @@ double TextBasedBattle::TypeEffectivenessCalculator(
     const Move& move,
     const Pokemon& defender
 ) const {
-    // Iron's type effectiveness implementation belongs here.
     (void)move;
     (void)defender;
     return 1.0;
@@ -294,10 +300,10 @@ void applyStatStageChange(Pokemon& pokemon, int& stage, int delta, const std::st
     const int previousStage = stage;
     stage = std::clamp(stage + delta, -6, 6);
     if (stage == previousStage) {
-        statusMessage = pokemon.speciesID + "'s " + statName + " won't go any lower!";
+        statusMessage = pokemon.nickname + "'s " + statName + " won't go any lower!";
         return;
     }
-    statusMessage = pokemon.speciesID + "'s " + statName + " fell!";
+    statusMessage = pokemon.nickname + "'s " + statName + " fell!";
 }
 }
 
@@ -317,28 +323,28 @@ void TextBasedBattle::HandleStatusEffects(
 
     if (isPrimaryStatusEffect(move.effect)) {
         if (pokemon.Status != MoveEffect::NONE) {
-            StatusMessage = pokemon.speciesID
+            StatusMessage = pokemon.nickname
                 + " already has a status condition, so the new status could not be applied!";
             return;
         }
 
         if (move.effect == MoveEffect::BURN) {
             pokemon.Status = MoveEffect::BURN;
-            StatusMessage = pokemon.speciesID + " was burned!";
+            StatusMessage = pokemon.nickname + " was burned!";
         } else if (move.effect == MoveEffect::FREEZE) {
             pokemon.Status = MoveEffect::FREEZE;
-            StatusMessage = pokemon.speciesID + " is frozen solid!";
+            StatusMessage = pokemon.nickname + " is frozen solid!";
         } else if (move.effect == MoveEffect::PARALYZE) {
             pokemon.Status = MoveEffect::PARALYZE;
-            StatusMessage = pokemon.speciesID + " is paralysed!";
+            StatusMessage = pokemon.nickname + " is paralysed!";
         } else if (move.effect == MoveEffect::POISON) {
             pokemon.Status = MoveEffect::POISON;
-            StatusMessage = pokemon.speciesID + " was poisoned!";
+            StatusMessage = pokemon.nickname + " was poisoned!";
         } else if (move.effect == MoveEffect::SLEEP) {
             pokemon.Status = MoveEffect::SLEEP;
             std::uniform_int_distribution<int> sleepDistribution(1, 5);
             pokemon.sleepTurns = sleepDistribution(generator);
-            StatusMessage = pokemon.speciesID + " fell asleep!";
+            StatusMessage = pokemon.nickname + " fell asleep!";
         }
         return;
     }
@@ -362,6 +368,7 @@ void TextBasedBattle::HandleVolatileStatusEffects(
     const Move& move,
     Pokemon& pokemon
 ) {
+    SecondaryStatusMessage.clear();
     if (!isVolatileStatusEffect(move.volatileStatus)) {
         return;
     }
@@ -375,29 +382,27 @@ void TextBasedBattle::HandleVolatileStatusEffects(
     }
 
     switch (move.volatileStatus) {
-        case VolatileStatus::CONFUSION:
-            std::uniform_int_distribution<int> distribution(1, 2);    
-            int randomNumber = distribution(generator);
-            if (randomNumber == 1) {
-                SecondaryStatusMessage = pokemon.speciesID + " is confused!" + "\n";
-                BattleLog.push_back(SecondaryStatusMessage);
-                SecondaryStatusMessage = "It hurt itself in its confusion!";
-                BattleLog.push_back(SecondaryStatusMessage);
-
-                int Damage = (2 * pokemon.level / 5 + 2) * 40 * pokemon.attackStage / pokemon.defenseStage / 50 + 2;
+        case VolatileStatus::CONFUSION: {
+            if (alreadyActive) {
+                SecondaryStatusMessage = pokemon.nickname + " is already confused!";
+                break;
             }
-            //DEOS NOT HANDLE REMOVING THE EFFECT 
-        case VolatileStatus::DROWSY:
-            SecondaryStatusMessage = pokemon.speciesID + " is drowsy!" + "\n";
+            std::uniform_int_distribution<int> durationDistribution(2, 5);
+            pokemon.confusionTurnsRemaining = durationDistribution(generator);
+            SecondaryStatusMessage = pokemon.nickname + " became confused!";
             BattleLog.push_back(SecondaryStatusMessage);
- 
-            //DOES NOT HANDLE REMOVING THE EFFECT OR IMPLIMENT IT
+            break;
+        }
+        case VolatileStatus::DROWSY:
+            SecondaryStatusMessage = pokemon.nickname + " is drowsy!";
+            BattleLog.push_back(SecondaryStatusMessage);
+            break;
         case VolatileStatus::BIND:
-            SecondaryStatusMessage = pokemon.speciesID + " is bound!" + "\n";
+            SecondaryStatusMessage = pokemon.nickname + " is bound!";
             BattleLog.push_back(SecondaryStatusMessage);
 
-            pokemon.currentHP -= pokemon.currentHP / 8;
-            //DOES NOT HANDLE REMOVING THE EFFECT AND CANT ESCAOE MECH
+            pokemon.currentHP = max(0, pokemon.currentHP - pokemon.currentHP / 8);
+            break;
         case VolatileStatus::CANT_ESCAPE:
             //COMPLICAED
         case VolatileStatus::CURSED:
@@ -453,10 +458,37 @@ void TextBasedBattle::HandleVolatileStatusEffects(
 
 //game loop
 void TextBasedBattle::startBattle() {
-    cout << "Battle started between " << pokemon1.speciesID << " and " << pokemon2.speciesID << "!" << endl;
+    const auto displayHP = [this]() {
+        cout << pokemon1.nickname << " (Lv. " << pokemon1.level << ") HP: "
+             << pokemon1.currentHP << "/" << pokemon1.calculatedStats.hp << "\n";
+        cout << pokemon2.nickname << " (Lv. " << pokemon2.level << ") HP: "
+             << pokemon2.currentHP << "/" << pokemon2.calculatedStats.hp << "\n";
+    };
+    const auto reportFainted = [this]() {
+        bool someoneFainted = false;
+        if (pokemon1.currentHP <= 0) {
+            cout << pokemon1.nickname << " fainted!\n";
+            someoneFainted = true;
+        }
+        if (pokemon2.currentHP <= 0) {
+            cout << pokemon2.nickname << " fainted!\n";
+            someoneFainted = true;
+        }
+        return someoneFainted;
+    };
+
+    cout << "\n=== Battle started ===\n"
+         << pokemon1.nickname << " (Lv. " << pokemon1.level << ") vs. "
+         << pokemon2.nickname << " (Lv. " << pokemon2.level << ")\n\n";
+    displayHP();
+    pauseForUi();
+
     bool noMovesRemaining = false;
+    int turnNumber = 1;
 
     while (pokemon1.currentHP > 0 && pokemon2.currentHP > 0) {
+        cout << "\n--- Turn " << turnNumber++ << " ---\n";
+        displayHP();
         Pokemon1CanAttack = true;
         Pokemon2CanAttack = true;
 
@@ -470,16 +502,16 @@ void TextBasedBattle::startBattle() {
             }
 
             if (!hasPP) {
-                cout << pokemon.speciesID << " has no moves with PP remaining." << endl;
+                cout << pokemon.nickname << " has no moves with PP remaining.\n";
                 return -1;
             }
 
-            cout << "Choose a move for " << pokemon.speciesID << endl;
+            cout << "\nChoose a move for " << pokemon.nickname << ":\n";
             for (size_t i = 0; i < pokemon.learnedMoves.size(); ++i) {
                 const PokemonMove& learnedMove = pokemon.learnedMoves[i];
                 const Move& move = database.getMove(learnedMove.moveID);
-                cout << i + 1 << ". " << move.name << " (PP: "
-                     << learnedMove.currentPP << "/" << move.pp << ")" << endl;
+                cout << "  " << i + 1 << ". " << move.name << " (PP: "
+                     << learnedMove.currentPP << "/" << move.pp << ")\n";
             }
 
             int moveChoice = 0;
@@ -496,7 +528,7 @@ void TextBasedBattle::startBattle() {
                     return moveChoice - 1;
                 }
 
-                cout << "Invalid move choice or no PP remaining. Choose a valid move:" << endl;
+                cout << "Invalid move choice or no PP remaining. Choose again: ";
             }
         };
 
@@ -530,27 +562,64 @@ void TextBasedBattle::startBattle() {
                 std::uniform_int_distribution<int> thawDistribution(1, 100);
                 if (thawDistribution(generator) <= 20) {
                     attacker.Status = MoveEffect::NONE;
-                    cout << attacker.speciesID << " thawed out!" << endl;
+                    cout << attacker.nickname << " thawed out!\n";
                 } else {
                     canAttack = false;
-                    cout << attacker.speciesID << " is frozen solid!" << endl;
+                    cout << attacker.nickname << " is frozen solid!\n";
                 }
             } else if (attacker.Status == MoveEffect::SLEEP) {
                 canAttack = false;
-                cout << attacker.speciesID << " is fast asleep." << endl;
+                cout << attacker.nickname << " is fast asleep.\n";
                 attacker.sleepTurns = max(0, attacker.sleepTurns - 1);
                 if (attacker.sleepTurns <= 0) {
                     attacker.Status = MoveEffect::NONE;
-                    cout << attacker.speciesID << " woke up!" << endl;
+                    cout << attacker.nickname << " woke up!\n";
                 }
             } else if (attacker.Status == MoveEffect::PARALYZE) {
                 std::uniform_int_distribution<int> distribution(1, 4);
                 if (distribution(generator) == 1) {
                     canAttack = false;
-                    cout << attacker.speciesID << " is paralysed! It can't move!" << endl;
+                    cout << attacker.nickname << " is paralysed and can't move!\n";
                 }
             }
+
+            if (canAttack && attacker.confusionTurnsRemaining > 0) {
+                cout << attacker.nickname << " is confused!\n";
+                std::uniform_int_distribution<int> confusionDistribution(1, 2);
+                const bool hurtItself = confusionDistribution(generator) == 1;
+                --attacker.confusionTurnsRemaining;
+
+                if (hurtItself) {
+                    --learnedMove.currentPP;
+                    const int attack = max(1, attacker.calculatedStats.attack);
+                    const int defense = max(1, attacker.calculatedStats.defense);
+                    const double baseDamage =
+                        ((2.0 * max(1, attacker.level) / 5.0 + 2.0) * 40 * attack / defense)
+                        / 50.0 + 2.0;
+                    const int damage = max(1, static_cast<int>(baseDamage));
+                    attacker.currentHP = max(0, attacker.currentHP - damage);
+                    cout << attacker.nickname << " hurt itself in its confusion for "
+                         << damage << " damage!\n";
+                    canAttack = false;
+                } else {
+                    cout << attacker.nickname << " fought through the confusion.\n";
+                }
+
+                if (attacker.confusionTurnsRemaining == 0) {
+                    attacker.volatileStatuses.erase(
+                        std::remove(
+                            attacker.volatileStatuses.begin(),
+                            attacker.volatileStatuses.end(),
+                            VolatileStatus::CONFUSION
+                        ),
+                        attacker.volatileStatuses.end()
+                    );
+                    cout << attacker.nickname << " snapped out of its confusion!\n";
+                }
+            }
+
             if (!canAttack) {
+                pauseForUi();
                 return;
             }
 
@@ -562,11 +631,12 @@ void TextBasedBattle::startBattle() {
                 hit = distribution(generator) <= move.accuracy;
             }
             if (!hit) {
-                cout << attacker.speciesID << "'s " << move.name << " missed!" << endl;
+                cout << attacker.nickname << "'s " << move.name << " missed!\n";
+                pauseForUi();
                 return;
             }
 
-            cout << attacker.speciesID << " used " << move.name << "!" << endl;
+            cout << attacker.nickname << " used " << move.name << "!\n";
             const bool isPhysical = hasCategory(move, MoveCategory::PHYSICAL);
             const bool isSpecial = hasCategory(move, MoveCategory::SPECIAL);
             const bool isHeal = hasCategory(move, MoveCategory::HEAL);
@@ -577,12 +647,12 @@ void TextBasedBattle::startBattle() {
             const int damage = MoveResolver(attacker, defender, move);
 
             if ((isPhysical || isSpecial) && !invalidDamageConfig) {
-                cout << damage << " damage dealt!" << endl;
+                cout << damage << " damage dealt.\n";
             }
 
             if (isHeal) {
                 const int hpRestored = attacker.currentHP - hpBeforeHeal;
-                cout << attacker.speciesID << " restored " << hpRestored << " HP!" << endl;
+                cout << attacker.nickname << " restored " << hpRestored << " HP!\n";
             }
 
             if (isStatus && !isPhysical && !isSpecial && !isHeal) {
@@ -612,45 +682,51 @@ void TextBasedBattle::startBattle() {
                 }
                 if (effectApplied) {
                     HandleVolatileStatusEffects(move, defender);
+                    if (!SecondaryStatusMessage.empty()) {
+                        cout << SecondaryStatusMessage << "\n";
+                        SecondaryStatusMessage.clear();
+                    }
                 }
             }
+
+            pauseForUi();
         };
 
         if (move1 != nullptr && move2 != nullptr) {
             const TurnOrder turnOrder = determineTurnOrder(pokemon1, pokemon2, *move1, *move2);
             if (turnOrder == TurnOrder::FIRST_POKEMON) {
                 executeMove(pokemon1, pokemon2, pokemon1.learnedMoves[moveIndex1], *move1, true);
-                if (pokemon2.currentHP <= 0) {
-                    cout << pokemon2.speciesID << " fainted!" << endl;
+                displayHP();
+                if (reportFainted()) {
                     break;
                 }
                 executeMove(pokemon2, pokemon1, pokemon2.learnedMoves[moveIndex2], *move2, false);
-                if (pokemon1.currentHP <= 0) {
-                    cout << pokemon1.speciesID << " fainted!" << endl;
+                displayHP();
+                if (reportFainted()) {
                     break;
                 }
             } else {
                 executeMove(pokemon2, pokemon1, pokemon2.learnedMoves[moveIndex2], *move2, false);
-                if (pokemon1.currentHP <= 0) {
-                    cout << pokemon1.speciesID << " fainted!" << endl;
+                displayHP();
+                if (reportFainted()) {
                     break;
                 }
                 executeMove(pokemon1, pokemon2, pokemon1.learnedMoves[moveIndex1], *move1, true);
-                if (pokemon2.currentHP <= 0) {
-                    cout << pokemon2.speciesID << " fainted!" << endl;
+                displayHP();
+                if (reportFainted()) {
                     break;
                 }
             }
         } else if (move1 != nullptr) {
             executeMove(pokemon1, pokemon2, pokemon1.learnedMoves[moveIndex1], *move1, true);
-            if (pokemon2.currentHP <= 0) {
-                cout << pokemon2.speciesID << " fainted!" << endl;
+            displayHP();
+            if (reportFainted()) {
                 break;
             }
         } else {
             executeMove(pokemon2, pokemon1, pokemon2.learnedMoves[moveIndex2], *move2, false);
-            if (pokemon1.currentHP <= 0) {
-                cout << pokemon1.speciesID << " fainted!" << endl;
+            displayHP();
+            if (reportFainted()) {
                 break;
             }
         }
@@ -662,39 +738,35 @@ void TextBasedBattle::startBattle() {
             if (pokemon.Status == MoveEffect::BURN) {
                 const int damage = max(1, pokemon.calculatedStats.hp / 16);
                 pokemon.currentHP = max(0, pokemon.currentHP - damage);
-                cout << pokemon.speciesID << " is hurt by its burn!" << endl;
+                cout << pokemon.nickname << " is hurt by its burn (" << damage << " damage).\n\n";
             } else if (pokemon.Status == MoveEffect::POISON) {
                 const int damage = max(1, pokemon.calculatedStats.hp / 16);
                 pokemon.currentHP = max(0, pokemon.currentHP - damage);
-                cout << pokemon.speciesID << " is hurt by poison!" << endl;
+                cout << pokemon.nickname << " is hurt by poison (" << damage << " damage).\n\n";
             }
         };
 
         applyEndOfTurnStatusDamage(pokemon1);
         applyEndOfTurnStatusDamage(pokemon2);
 
-        if (pokemon1.currentHP <= 0) {
-            cout << pokemon1.speciesID << " fainted!" << endl;
-        }
-        if (pokemon2.currentHP <= 0) {
-            cout << pokemon2.speciesID << " fainted!" << endl;
-        }
-        if (pokemon1.currentHP <= 0 || pokemon2.currentHP <= 0) {
+        displayHP();
+        pauseForUi();
+        if (reportFainted()) {
             break;
         }
     }
 
     if (noMovesRemaining) {
-        cout << "The battle ended because neither Pokemon has PP remaining." << endl;
+        cout << "\nThe battle ended because neither Pokemon has PP remaining.\n";
     }
 
     if (pokemon1.currentHP <= 0 && pokemon2.currentHP <= 0) {
-        cout << "The battle ended in a draw!" << endl;
+        cout << "\nThe battle ended in a draw!\n";
     } else if (pokemon1.currentHP <= 0) {
-        cout << pokemon2.speciesID << " wins the battle!" << endl;
-        cout << "Battle ended!" << endl;
+        cout << "\n" << pokemon2.nickname << " wins the battle!\n";
+        cout << "=== Battle ended ===\n";
     } else if (pokemon2.currentHP <= 0) {
-        cout << pokemon1.speciesID << " wins the battle!" << endl;
-        cout << "Battle ended!" << endl;
+        cout << "\n" << pokemon1.nickname << " wins the battle!\n";
+        cout << "=== Battle ended ===\n";
     }
 }

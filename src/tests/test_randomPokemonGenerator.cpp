@@ -12,4 +12,5 @@ int main() {
     const Pokemon pokemon = generator.generateRandomPokemon(pokemonList);
 
     assert(pokemon.types == species.types);
+    assert(pokemon.nickname == species.name);
 }

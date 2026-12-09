@@ -50,6 +50,7 @@ std::unordered_map<std::string, PokemonSpecies> loadPokemonSpeciesFromJson() {
 
         species.id = entry.at("id").get<std::string>();
         species.name = entry.at("name").get<std::string>();
+        species.nickname = entry.value("nickname", species.name);
 
         // Parse types
         for (const auto& type : entry.at("types")) {

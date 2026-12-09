@@ -3,6 +3,7 @@
     {
       "id": "001",
       "name": "Cindercub",
+      "nickname": "Cindercub",
       "types": ["FIRE"],
       "baseStats": {
         "hp": 45,
@@ -24,6 +25,7 @@
     {
       "id": "002",
       "name": "Flarecoil",
+      "nickname": "Flarecoil",
       "types": ["FIRE"],
       "baseStats": {
         "hp": 65,
@@ -45,6 +47,7 @@
     {
       "id": "003",
       "name": "Soryum",
+      "nickname": "Soryum",
       "types": ["FIRE", "DRAGON"],
       "baseStats": {
         "hp": 85,
@@ -66,6 +69,7 @@
     {
       "id": "004",
       "name": "Sprigmite",
+      "nickname": "Sprigmite",
       "types": ["GRASS"],
       "baseStats": {
         "hp": 50,
@@ -88,6 +92,7 @@
     {
       "id": "005",
       "name": "Thornveil",
+      "nickname": "Thornveil",
       "types": ["GRASS", "PSYCHIC"],
       "baseStats": {
         "hp": 68,
@@ -109,6 +114,7 @@
     {
       "id": "006",
       "name": "Mytheroot",
+      "nickname": "Mytheroot",
       "types": ["GRASS", "PSYCHIC"],
       "baseStats": {
         "hp": 85,
@@ -130,6 +136,7 @@
     {
       "id": "007",
       "name": "Wispfin",
+      "nickname": "Wispfin",
       "types": ["WATER"],
       "baseStats": {
         "hp": 45,
@@ -151,6 +158,7 @@
     {
       "id": "008",
       "name": "Gloamray",
+      "nickname": "Gloamray",
       "types": ["WATER", "GHOST"],
       "baseStats": {
         "hp": 60,
@@ -172,6 +180,7 @@
     {
       "id": "009",
       "name": "Phantide",
+      "nickname": "Phantide",
       "types": ["WATER", "GHOST"],
       "baseStats": {
         "hp": 80,

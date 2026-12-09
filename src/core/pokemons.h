@@ -10,6 +10,7 @@
 struct PokemonSpecies {
     std::string id;
     std::string name;
+    std::string nickname;
     std::vector<PokemonType> types;
 
     Stats baseStats;

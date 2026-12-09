@@ -14,6 +14,7 @@ struct PokemonMove {
 
 struct Pokemon {
     string speciesID;
+    string nickname;
     vector<PokemonType> types;
 
     int level;
@@ -28,8 +29,8 @@ struct Pokemon {
     int currentHP;
 
     MoveEffect Status = MoveEffect::NONE;
-    VolatileStatus volatileStatus = VolatileStatus::NONE;
     std::vector<VolatileStatus> volatileStatuses;
+    int confusionTurnsRemaining = 0;
     int sleepTurns = 0;
 
     int attackStage = 0;
