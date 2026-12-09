@@ -125,7 +125,7 @@ int damageCalculator(Pokemon& attacker, Pokemon& defender, Move& move) {
             * GetRandomDamageModifier() / 100.0;
 
         return static_cast<int>(finalDamage);
-    }
-
-    return 0;
+    } else {
+        return 0;
+    }  
 }
