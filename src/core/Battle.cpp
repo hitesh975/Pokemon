@@ -2,6 +2,9 @@
 #include "damageCalc.h"
 using namespace std;
 #include "BattleEvent.h"
+#include "item.h"
+#include "itemCategory.h"
+
 
 
 Battle::Battle(const std::vector<Pokemon>& player1Party, const std::vector<Pokemon>& player2Party)
