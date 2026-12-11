@@ -8,7 +8,10 @@ enum class BattleEventType {
     MOVE_MISSED,
     STATUS_APPLIED,
     POKEMON_FAINTED,
-    POKEMON_SWITCHED
+    POKEMON_SWITCHED,
+    BATTLE_STARTED,
+    BATTLE_ENDED,
+    ITEM_USED,
 };
 
 struct BattleEvent {
