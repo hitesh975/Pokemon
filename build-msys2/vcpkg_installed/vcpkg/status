@@ -1,0 +1,24 @@
+Package: vcpkg-cmake-config
+Version: 2026-07-21
+Architecture: x64-mingw-dynamic
+Multi-Arch: same
+Abi: 7e6b166bd2ed7d1e1ff3c0242009f86a010e66397cabe298d672e6e64e65b15f
+Status: install ok installed
+
+Package: vcpkg-cmake
+Version: 2026-11-09
+Architecture: x64-mingw-dynamic
+Multi-Arch: same
+Abi: 3a63562f6220c1d203dbb7fa50c7a27d53a76bfd62c6e12cc55dd56f143651fb
+Status: install ok installed
+
+Package: nlohmann-json
+Version: 3.12.0
+Port-Version: 2
+Depends: vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-mingw-dynamic
+Multi-Arch: same
+Abi: fe643f21279f0367338387d9bae9638c8855b9cda21c68f4cdee7e543bded30a
+Description: JSON for Modern C++
+Status: install ok installed
+

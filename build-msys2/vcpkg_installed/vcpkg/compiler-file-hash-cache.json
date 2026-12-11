@@ -1,0 +1,14 @@
+{
+  "C:/msys64/ucrt64/bin/x86_64-w64-mingw32-g++.exe" : 
+  {
+    "hash" : "68c47da0bc23821c6f7753e46d516b2d8c35e2bf",
+    "size" : 3300087,
+    "timestamp" : 1794583232
+  },
+  "C:/msys64/ucrt64/bin/x86_64-w64-mingw32-gcc.exe" : 
+  {
+    "hash" : "80d841b03bafb3673d21fe9cafb3ee1a56a9804b",
+    "size" : 3297015,
+    "timestamp" : 1794583232
+  }
+}

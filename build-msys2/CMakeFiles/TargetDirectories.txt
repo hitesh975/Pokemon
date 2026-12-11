@@ -1,0 +1,7 @@
+C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/CMakeFiles/pokemon.dir
+C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/CMakeFiles/test_stats.dir
+C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/CMakeFiles/test_pokemons.dir
+C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/CMakeFiles/test_random_pokemon.dir
+C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/CMakeFiles/test_battle_mechanics.dir
+C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/CMakeFiles/edit_cache.dir
+C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/CMakeFiles/rebuild_cache.dir
