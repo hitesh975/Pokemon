@@ -5,6 +5,8 @@
 
 #include "BattleEvent.h"
 #include "gameDataBase.h"
+#include "item.h"
+#include "randomPokemonGenerator.h"
 
 class Battle {
 public:
@@ -12,8 +14,8 @@ public:
            std::vector<Pokemon>& player2Party);
 
     void StartBattle();
-    void Player1Turn(Move& move, Item item);
-    void Player2Turn(Move& move, Item item);
+    void Player1Turn(const Move& move, const Item& item);
+    void Player2Turn(const Move& move, const Item& item);
 
     bool IsBattleOver() const;
     const std::vector<BattleEvent>& GetBattleLog() const;

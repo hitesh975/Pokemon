@@ -33,7 +33,6 @@ struct Item {
 
     ItemFunction itemFunction;
     int itemFunctionValue;
-    std::string effectMessage; 
 };
 
 

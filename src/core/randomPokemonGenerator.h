@@ -1,3 +1,5 @@
+#pragma once
+
 // Individual Pokemon
 #include <string>
 #include "stats.h"

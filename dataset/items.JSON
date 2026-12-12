@@ -12,7 +12,7 @@
         {
             "id": "SUPER_POTION",
             "name": "Super Potion",
-            "description": "Restores 60 HP.",
+            "description": "Restores 100 HP.",
             "category": "MEDICINE",
             "price": 700,
             "itemFunction": "HEAL_HP",
@@ -21,7 +21,7 @@
         {
             "id": "HYPER_POTION",
             "name": "Hyper Potion",
-            "description": "Restores 120 HP.",
+            "description": "Restores 200 HP.",
             "category": "MEDICINE",
             "price": 1500,
             "itemFunction": "HEAL_HP",
@@ -52,7 +52,7 @@
             "category": "MEDICINE",
             "price": 200,
             "itemFunction": "HEAL_STATUS",
-            "itemFunctionValue": 1
+            "itemFunctionValue": 1 
         },
         {
             "id": "BURN_HEAL",
