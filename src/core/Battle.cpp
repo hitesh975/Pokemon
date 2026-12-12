@@ -35,7 +35,14 @@ void Battle::Player1Turn (Move& move, Item item) {
         battleLog.push_back(event);
 
         //display type effectiveness
+        
         //display follow up announcements
+        if (!move.followUpMessage.empty()) {
+            BattleEvent followUpEvent;
+            followUpEvent.type = BattleEventType::FOLLOW_UP_ANNOUNCEMENT;
+            followUpEvent.message = move.followUpMessage;
+            battleLog.push_back(followUpEvent);
+        }
 
     }
     if (item.name != "") {

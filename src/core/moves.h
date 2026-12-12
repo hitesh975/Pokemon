@@ -189,6 +189,8 @@ struct Move {
     int effectChance;
     VolatileStatus volatileStatus;
     int volatileStatusChance;
+
+    std::string followUpMessage;
 };
 
 

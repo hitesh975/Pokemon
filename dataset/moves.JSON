@@ -13,7 +13,8 @@
       "effect": "NONE",
       "effectChance": 0,
       "volatileStatus": "NONE",
-      "volatileStatusChance": 0
+      "volatileStatusChance": 0,
+      "followUpMessage" : ""
     },
     {
       "id": "growl",
@@ -28,7 +29,8 @@
       "effect": "LOWER_ATTACK",
       "effectChance": 100,
       "volatileStatus": "NONE",
-      "volatileStatusChance": 0
+      "volatileStatusChance": 0,
+      "followUpMessage" : "The opposing Pokémon's Attack fell!"
     },
     {
       "id": "scratch",
@@ -43,7 +45,8 @@
       "effect": "NONE",
       "effectChance": 0,
       "volatileStatus": "NONE",
-      "volatileStatusChance": 0
+      "volatileStatusChance": 0,
+      "followUpMessage" : ""
     },
     {
       "id": "ember",
@@ -58,7 +61,8 @@
       "effect": "BURN",
       "effectChance": 10,
       "volatileStatus": "NONE",
-      "volatileStatusChance": 0
+      "volatileStatusChance": 0,
+      "followUpMessage" : ""
     },
     {
       "id": "fire_fang",
@@ -73,7 +77,8 @@
       "effect": "BURN",
       "effectChance": 10,
       "volatileStatus": "NONE",
-      "volatileStatusChance": 0
+      "volatileStatusChance": 0,
+      "followUpMessage" : ""
     },
     {
       "id": "flamethrower",
@@ -88,7 +93,8 @@
       "effect": "BURN",
       "effectChance": 10,
       "volatileStatus": "NONE",
-      "volatileStatusChance": 0
+      "volatileStatusChance": 0,
+      "followUpMessage" : ""
     },
     {
       "id": "vine_whip",
@@ -103,7 +109,8 @@
       "effect": "NONE",
       "effectChance": 0,
       "volatileStatus": "NONE",
-      "volatileStatusChance": 0
+      "volatileStatusChance": 0,
+      "followUpMessage" : ""
     },
     {
       "id": "razor_leaf",
@@ -118,7 +125,8 @@
       "effect": "HIGH_CRITICAL",
       "effectChance": 100,
       "volatileStatus": "NONE",
-      "volatileStatusChance": 0
+      "volatileStatusChance": 0,
+      "followUpMessage" : ""
     },
     {
       "id": "psychic",
@@ -133,7 +141,8 @@
       "effect": "LOWER_SP_DEFENSE",
       "effectChance": 10,
       "volatileStatus": "NONE",
-      "volatileStatusChance": 0
+      "volatileStatusChance": 0,
+      "followUpMessage" : ""
     },
     {
       "id": "confusion",
@@ -148,7 +157,8 @@
       "effect": "NONE",
       "effectChance": 0,
       "volatileStatus": "CONFUSION",
-      "volatileStatusChance": 10
+      "volatileStatusChance": 10,
+      "followUpMessage" : ""
     },
     {
       "id": "water_gun",
@@ -163,7 +173,8 @@
       "effect": "NONE",
       "effectChance": 0,
       "volatileStatus": "NONE",
-      "volatileStatusChance": 0
+      "volatileStatusChance": 0,
+      "followUpMessage" : ""
     },
     {
       "id": "bubble_beam",
@@ -178,7 +189,8 @@
       "effect": "LOWER_SPEED",
       "effectChance": 10,
       "volatileStatus": "NONE",
-      "volatileStatusChance": 0
+      "volatileStatusChance": 0,
+      "followUpMessage" : ""
     },
     {
       "id": "shadow_ball",
@@ -193,7 +205,8 @@
       "effect": "LOWER_SP_DEFENSE",
       "effectChance": 20,
       "volatileStatus": "NONE",
-      "volatileStatusChance": 0
+      "volatileStatusChance": 0,
+      "followUpMessage" : ""
     },
     {
       "id": "lick",
@@ -208,7 +221,8 @@
       "effect": "PARALYZE",
       "effectChance": 30,
       "volatileStatus": "NONE",
-      "volatileStatusChance": 0
+      "volatileStatusChance": 0,
+      "followUpMessage" : ""
     },
     {
       "id": "confuse_ray",
@@ -223,7 +237,8 @@
       "effect": "NONE",
       "effectChance": 0,
       "volatileStatus": "CONFUSION",
-      "volatileStatusChance": 100
+      "volatileStatusChance": 100,
+      "followUpMessage" : ""
     }
   ]
 }

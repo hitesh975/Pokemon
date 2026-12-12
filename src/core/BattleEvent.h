@@ -12,6 +12,9 @@ enum class BattleEventType {
     BATTLE_STARTED,
     BATTLE_ENDED,
     ITEM_USED,
+    FOLLOW_UP_ANNOUNCEMENT,
+    ITEM_EFFECT,
+    TYPE_EFFECTIVENESS,
 };
 
 struct BattleEvent {

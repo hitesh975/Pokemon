@@ -60,6 +60,8 @@ std::unordered_map<std::string, Move> loadMoves(const std::string& filePath) {
         move.volatileStatus = stringToVolatileStatus(entry["volatileStatus"].get<std::string>());
 
         move.volatileStatusChance = entry["volatileStatusChance"].get<int>();
+
+        move.followUpMessage = entry["followUpMessage"].get<std::string>();
         
         if (!entry["categories"].is_array()) {
             throw std::invalid_argument("Move categories must be an array: " + move.id);

@@ -30,6 +30,9 @@ struct Item {
     ItemCategory category;
 
     int price;
+
+    
+    std::string effectMessage; 
 };
 
 
