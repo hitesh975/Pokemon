@@ -5,84 +5,108 @@
             "name": "Potion",
             "description": "Restores 20 HP.",
             "category": "MEDICINE",
-            "price": 200
+            "price": 200,
+            "itemFunction": "HEAL_HP",
+            "itemFunctionValue": 20
         },
         {
             "id": "SUPER_POTION",
             "name": "Super Potion",
             "description": "Restores 60 HP.",
             "category": "MEDICINE",
-            "price": 700
+            "price": 700,
+            "itemFunction": "HEAL_HP",
+            "itemFunctionValue": 100
         },
         {
             "id": "HYPER_POTION",
             "name": "Hyper Potion",
             "description": "Restores 120 HP.",
             "category": "MEDICINE",
-            "price": 1500
+            "price": 1500,
+            "itemFunction": "HEAL_HP",
+            "itemFunctionValue": 200
         },
         {
             "id": "MAX_POTION",
             "name": "Max Potion",
             "description": "Fully restores HP.",
             "category": "MEDICINE",
-            "price": 2500
+            "price": 2500,
+            "itemFunction": "HEAL_HP",
+            "itemFunctionValue": -1
         },
         {
             "id": "ANTIDOTE",
             "name": "Antidote",
             "description": "Cures poison.",
             "category": "MEDICINE",
-            "price": 100
+            "price": 100,
+            "itemFunction": "HEAL_STATUS",
+            "itemFunctionValue": 1
         },
         {
             "id": "PARALYZE_HEAL",
             "name": "Paralyze Heal",
             "description": "Cures paralysis.",
             "category": "MEDICINE",
-            "price": 200
+            "price": 200,
+            "itemFunction": "HEAL_STATUS",
+            "itemFunctionValue": 1
         },
         {
             "id": "BURN_HEAL",
             "name": "Burn Heal",
             "description": "Cures burns.",
             "category": "MEDICINE",
-            "price": 250
+            "price": 250,
+            "itemFunction": "HEAL_STATUS",
+            "itemFunctionValue": 1
         },
         {
             "id": "POKE_BALL",
             "name": "Poké Ball",
             "description": "A device used to catch wild Pokémon.",
             "category": "POKE_BALLS",
-            "price": 200
+            "price": 200,
+            "itemFunction": "CATCH_POKEMON",
+            "itemFunctionValue": 1
         },
         {
             "id": "GREAT_BALL",
             "name": "Great Ball",
             "description": "A good-quality ball with a higher catch rate.",
             "category": "POKE_BALLS",
-            "price": 600
+            "price": 600,
+            "itemFunction": "CATCH_POKEMON",
+            "itemFunctionValue": 2
         },
         {
             "id": "ULTRA_BALL",
             "name": "Ultra Ball",
             "description": "A high-performance ball with an even higher catch rate.",
             "category": "POKE_BALLS",
-            "price": 1200
+            "price": 1200,
+            "itemFunction": "CATCH_POKEMON",
+            "itemFunctionValue": 3
         },
         {
             "id": "ORAN_BERRY",
             "name": "Oran Berry",
             "description": "Restores 10 HP.",
             "category": "BERRIES",
-            "price": 20
+            "price": 20,
+            "itemFunction": "HEAL_HP",
+            "itemFunctionValue": 10
         },
         {
             "id": "SITRUS_BERRY",
             "name": "Sitrus Berry",
             "description": "Restores 25% of maximum HP.",
             "category": "BERRIES",
-            "price": 100
+            "price": 100,
+            "itemFunction": "HEAL_HP_PERCENT",
+            "itemFunctionValue": 25
         }
     ]
 }

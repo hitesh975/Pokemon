@@ -44,7 +44,8 @@ std::unordered_map<std::string, Item> loadItems(const std::string& filePath) {
         item.price = entry["price"].get<int>();
         item.id = stringToItemID(entry["id"].get<std::string>());
         item.category = stringToItemCategory(entry["category"].get<std::string>());
-        
+        item.itemFunction = stringToItemFunction(entry["itemFunction"].get<std::string>());
+        item.itemFunctionValue = entry["itemFunctionValue"].get<int>();
         
         items.emplace(entry["id"].get<std::string>(), item);
     }

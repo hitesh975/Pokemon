@@ -31,7 +31,8 @@ struct Item {
 
     int price;
 
-    
+    ItemFunction itemFunction;
+    int itemFunctionValue;
     std::string effectMessage; 
 };
 
@@ -49,5 +50,6 @@ inline ItemID stringToItemID(const std::string& IDString) {
     if (IDString == "ULTRA_BALL") return ItemID::ULTRA_BALL;
     if (IDString == "ORAN_BERRY") return ItemID::ORAN_BERRY;
     if (IDString == "SITRUS_BERRY") return ItemID::SITRUS_BERRY;
+    throw std::runtime_error("Unknown item ID: " + IDString);
 }
 
