@@ -10,6 +10,7 @@ find_package(nlohmann_json CONFIG REQUIRED)
 add_executable(pokemon
     src/app/pokemon.cpp
     src/core/battleMechanics.cpp
+    src/core/damageCalc.cpp
     src/core/calculateStats.cpp
     src/core/randomPokemonGenerator.cpp
     src/data/gameDataBase.cpp
@@ -60,3 +61,10 @@ add_executable(test_battle_mechanics
 
 target_include_directories(test_battle_mechanics PRIVATE src/core src/data)
 target_link_libraries(test_battle_mechanics PRIVATE nlohmann_json::nlohmann_json)
+
+add_executable(test_damage_calc
+    src/tests/test_damageCalc.cpp
+    src/core/damageCalc.cpp
+)
+
+target_include_directories(test_damage_calc PRIVATE src/core src/data)
