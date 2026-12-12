@@ -7,10 +7,13 @@ using namespace std;
 
 
 
-Battle::Battle(const std::vector<Pokemon>& player1Party, const std::vector<Pokemon>& player2Party)
-    : player1Party(const_cast<std::vector<Pokemon>&>(player1Party)),
-      player2Party(const_cast<std::vector<Pokemon>&>(player2Party)),
-      player1ActiveIndex(0), player2ActiveIndex(0) {}
+Battle::Battle(std::vector<Pokemon>& player1Party,
+               std::vector<Pokemon>& player2Party)
+    : player1Party(player1Party),
+      player2Party(player2Party),
+      player1ActiveIndex(0),
+      player2ActiveIndex(0)
+{}
 
 void Battle::StartBattle() {
     player1ActiveIndex = 0;
@@ -23,19 +26,26 @@ void Battle::StartBattle() {
     battleLog.push_back(event);
 }
 
-void Battle::Player1Turn (Move& move, string item) {
+void Battle::Player1Turn (Move& move, Item item) {
     //used move
     if (move.name != "") {
         BattleEvent event;
         event.type = BattleEventType::MOVE_USED;
         event.message = player1Party.at(player1ActiveIndex).nickname + " used " + move.name + "!";
         battleLog.push_back(event);
+
+        //display type effectiveness
+        //display follow up announcements
+
     }
-    if (item != "") {
+    if (item.name != "") {
         BattleEvent event;
         event.type = BattleEventType::ITEM_USED;
-        event.message = "Player 1 used " + item + "!";
+        event.message = "Player 1 used " + item.name + "!";
         battleLog.push_back(event);
+        
+
+        //display result
     }
 }
 

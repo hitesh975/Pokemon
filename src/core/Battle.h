@@ -1,22 +1,29 @@
 #pragma once
+
 #include <vector>
-using namespace std;
+#include <string>
+
 #include "BattleEvent.h"
+#include "gameDataBase.h"
 
 class Battle {
-    public:
-        Battle(const std::vector<Pokemon>& player1Party, const std::vector<Pokemon>& player2Party);
+public:
+    Battle(std::vector<Pokemon>& player1Party,
+           std::vector<Pokemon>& player2Party);
 
-        void StartBattle();
-        void Player1Turn(Move& move, string item);
-        void Player2Turn(Move& move, string item);
-        bool IsBattleOver() const;
-        const vector<BattleEvent>& GetBattleLog() const;
+    void StartBattle();
+    void Player1Turn(Move& move, Item item);
+    void Player2Turn(Move& move, Item item);
 
-    private:
-        vector<Pokemon>& player1Party;
-        vector<Pokemon>& player2Party;
-        int player1ActiveIndex;
-        int player2ActiveIndex;
-        vector<BattleEvent> battleLog;
+    bool IsBattleOver() const;
+    const std::vector<BattleEvent>& GetBattleLog() const;
+
+private:
+    std::vector<Pokemon>& player1Party;
+    std::vector<Pokemon>& player2Party;
+
+    int player1ActiveIndex;
+    int player2ActiveIndex;
+
+    std::vector<BattleEvent> battleLog;
 };
