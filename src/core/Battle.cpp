@@ -92,7 +92,7 @@ void Battle::Player1Turn (const Move& move, const Item& item) {
         } else if (item.itemFunction == ItemFunction::RESTORE_PP) {
             BattleEvent itemEffectEvent;
             itemEffectEvent.type = BattleEventType::ITEM_EFFECT;
-            itemEffectEvent.message = "Player 1's " + player1Party.at(player1ActiveIndex).nickname + "'s PP was recovered";
+            itemEffectEvent.message = "Player 1's " + player1Party.at(player1ActiveIndex).nickname + "'s PP was recovered!";
             battleLog.push_back(itemEffectEvent);
         }
     }
@@ -155,7 +155,7 @@ void Battle::Player2Turn (const Move& move, const Item& item) {
         } else if (item.itemFunction == ItemFunction::RESTORE_PP) {
             BattleEvent itemEffectEvent;
             itemEffectEvent.type = BattleEventType::ITEM_EFFECT;
-            itemEffectEvent.message = "Player 2's " + player2Party.at(player2ActiveIndex).nickname + "'s PP was recovered";
+            itemEffectEvent.message = "Player 2's " + player2Party.at(player2ActiveIndex).nickname + "'s PP was recovered!";
             battleLog.push_back(itemEffectEvent);
         }
     }
