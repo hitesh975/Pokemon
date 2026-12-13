@@ -14,8 +14,8 @@ public:
            std::vector<Pokemon>& player2Party);
 
     void StartBattle();
-    void Player1Turn(const Move& move, const Item& item);
-    void Player2Turn(const Move& move, const Item& item);
+    void Player1Turn(const Move& move, const Item& item, double effectiveness);
+    void Player2Turn(const Move& move, const Item& item, double effectiveness);
 
     bool IsBattleOver() const;
     const std::vector<BattleEvent>& GetBattleLog() const;

@@ -1,11 +1,10 @@
 #include "Battle.h"
 #include "damageCalc.h"
-using namespace std;
 #include "BattleEvent.h"
 #include "item.h"
 #include "itemCategory.h"
 #include <stdexcept>
-
+using namespace std;
 
 
 Battle::Battle(std::vector<Pokemon>& player1Party,
@@ -33,7 +32,7 @@ void Battle::StartBattle() {
     battleLog.push_back(event);
 }
 
-void Battle::Player1Turn (const Move& move, const Item& item) {
+void Battle::Player1Turn (const Move& move, const Item& item, double effectiveness) {
     //used move
     if (move.name != "") {
         BattleEvent event;
@@ -42,7 +41,16 @@ void Battle::Player1Turn (const Move& move, const Item& item) {
         battleLog.push_back(event);
 
         //display type effectivenes
-        
+        if (effectiveness != 1.0) {
+            BattleEvent typeEffectEvent;
+            typeEffectEvent.type = BattleEventType::TYPE_EFFECTIVENESS;
+            if (effectiveness > 1.0) {
+                typeEffectEvent.message = "It's super effective!";
+            } else if (effectiveness < 1.0) {
+                typeEffectEvent.message = "It's not very effective...";
+            }
+            battleLog.push_back(typeEffectEvent);
+        }
         //display follow up announcements
         if (!move.followUpMessage.empty()) {
             BattleEvent followUpEvent;
@@ -98,7 +106,7 @@ void Battle::Player1Turn (const Move& move, const Item& item) {
     }
 }
 
-void Battle::Player2Turn (const Move& move, const Item& item) {
+void Battle::Player2Turn (const Move& move, const Item& item, double effectiveness) {
     //used move
     if (move.name != "") {
         BattleEvent event;
@@ -107,6 +115,16 @@ void Battle::Player2Turn (const Move& move, const Item& item) {
         battleLog.push_back(event);
 
         //display type effectivenes
+        if (effectiveness != 1.0) {
+            BattleEvent typeEffectEvent;
+            typeEffectEvent.type = BattleEventType::TYPE_EFFECTIVENESS;
+            if (effectiveness > 1.0) {
+                typeEffectEvent.message = "It's super effective!";
+            } else if (effectiveness < 1.0) {
+                typeEffectEvent.message = "It's not very effective...";
+            }
+            battleLog.push_back(typeEffectEvent);
+        }
 
         //display follow up announcements
         if (!move.followUpMessage.empty()) {

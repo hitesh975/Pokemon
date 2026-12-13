@@ -11,6 +11,9 @@
 #include "moves.h"
 using namespace std;
 
+
+
+//////////////IMPORTANTTTTT THIS SHIT IS OUTDATED WE AINT USING TS DO NOT CONTRIBUTE ANYTHING HERE////////////////
 namespace {
 void pauseForUi() {
     cout << "\n" << flush;
