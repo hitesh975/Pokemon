@@ -1,3 +1,4 @@
+
 #pragma once
 
 #include <vector>
@@ -7,41 +8,31 @@
 #include "gameDataBase.h"
 #include "item.h"
 #include "randomPokemonGenerator.h"
-
-
-enum class SwitchReason {
-    VOLUNTARY,
-    FAINTED,
-    FORCED_BY_OPPONENT,
-    PIVOT_MOVE,
-    ABILITY,
-    ITEM,
-    NOT_SWITCHED
-};
+#include "switchReason.h"
 
 class Battle {
 public:
-    Battle(std::vector<Pokemon>& player1Party,
-           std::vector<Pokemon>& player2Party);
+    Battle(
+        std::vector<Pokemon>& player1Party,
+        std::vector<Pokemon>& player2Party
+    );
 
     void StartBattle();
+
     void Player1Turn(
         const Move& move,
         const Item& item,
         double effectiveness,
         bool isMissed,
-        bool isCritical,
-        int newIndex,
-        SwitchReason reason
+        bool isCritical
     );
+
     void Player2Turn(
         const Move& move,
         const Item& item,
-        double effectiveness, 
-        bool isMissed, 
-        bool isCritical,
-        int newIndex,
-        SwitchReason reason
+        double effectiveness,
+        bool isMissed,
+        bool isCritical
     );
 
     bool IsBattleOver() const;
@@ -64,5 +55,18 @@ private:
         int& activeIndex,
         int newIndex,
         SwitchReason reason
+    );
+
+    void GenerateTurnEvents(
+        const std::vector<Pokemon>& attackerParty,
+        int attackerActiveIndex,
+        const std::vector<Pokemon>& defenderParty,
+        int defenderActiveIndex,
+        const Move& move,
+        const Item& item,
+        double effectiveness,
+        bool isMissed,
+        bool isCritical,
+        const std::string& playerLabel
     );
 };
