@@ -13,6 +13,39 @@ using namespace std;
 // - Pokémon sent out (not applicable rn)
 // - Battle ended (victory/defeat) (dependent on pokemon switching helper if it exists)
 
+void Battle::SwitchPokemon(
+    std::vector<Pokemon>& party,
+    int& activeIndex,
+    int newIndex,
+    SwitchReason reason
+) {
+    if (newIndex < 0 || static_cast<size_t>(newIndex) >= party.size()){
+        throw std::out_of_range("Invalid Pokémon index for switching.");
+    }
+
+    if (party[newIndex].currentHP <= 0) {
+        throw std::invalid_argument("Cannot switch to a fainted Pokémon.");
+    }
+
+    if (newIndex == activeIndex) {
+        throw std::invalid_argument("Cannot switch to the same Pokémon.");
+    }
+
+    // Log the switch event
+    
+    
+
+    // Perform the switch
+    activeIndex = newIndex;
+}
+
+void Battle::Player1Switch(int newIndex, SwitchReason reason) {
+    SwitchPokemon(player1Party, player1ActiveIndex, newIndex, reason);
+}
+
+void Battle::Player2Switch(int newIndex, SwitchReason reason) {
+    SwitchPokemon(player2Party, player2ActiveIndex, newIndex, reason);
+}
 
 Battle::Battle(std::vector<Pokemon>& player1Party,
                std::vector<Pokemon>& player2Party
@@ -45,8 +78,15 @@ void Battle::Player1Turn (
     const Item& item, 
     double effectiveness, 
     bool isMissed, 
-    bool isCritical
+    bool isCritical,
+    int newIndex,
+    SwitchReason reason
 ) {
+
+    //switched pokemon
+    if (reason != SwitchReason::NOT_SWITCHED) {
+        Player1Switch(newIndex, reason);
+    }
     //used move
     if (move.name != "") {
         BattleEvent event;
@@ -154,8 +194,17 @@ void Battle::Player2Turn (
     const Item& item, 
     double effectiveness, 
     bool isMissed, 
-    bool isCritical
+    bool isCritical,
+    int newIndex,
+    SwitchReason reason
 ) {
+
+
+    //switched pokemon
+    if (reason != SwitchReason::NOT_SWITCHED) {
+        Player2Switch(newIndex, reason);
+    }
+
     //used move
     if (move.name != "") {
         BattleEvent event;

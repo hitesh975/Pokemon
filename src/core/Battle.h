@@ -8,6 +8,17 @@
 #include "item.h"
 #include "randomPokemonGenerator.h"
 
+
+enum class SwitchReason {
+    VOLUNTARY,
+    FAINTED,
+    FORCED_BY_OPPONENT,
+    PIVOT_MOVE,
+    ABILITY,
+    ITEM,
+    NOT_SWITCHED
+};
+
 class Battle {
 public:
     Battle(std::vector<Pokemon>& player1Party,
@@ -19,18 +30,25 @@ public:
         const Item& item,
         double effectiveness,
         bool isMissed,
-        bool isCritical
+        bool isCritical,
+        int newIndex,
+        SwitchReason reason
     );
     void Player2Turn(
         const Move& move,
         const Item& item,
         double effectiveness, 
         bool isMissed, 
-        bool isCritical
+        bool isCritical,
+        int newIndex,
+        SwitchReason reason
     );
 
     bool IsBattleOver() const;
     const std::vector<BattleEvent>& GetBattleLog() const;
+
+    void Player1Switch(int newIndex, SwitchReason reason);
+    void Player2Switch(int newIndex, SwitchReason reason);
 
 private:
     std::vector<Pokemon>& player1Party;
@@ -40,4 +58,11 @@ private:
     int player2ActiveIndex;
 
     std::vector<BattleEvent> battleLog;
+
+    void SwitchPokemon(
+        std::vector<Pokemon>& party,
+        int& activeIndex,
+        int newIndex,
+        SwitchReason reason
+    );
 };
