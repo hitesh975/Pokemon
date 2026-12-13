@@ -115,7 +115,8 @@ void Battle::GenerateTurnEvents(
     double effectiveness,
     bool isMissed,
     bool isCritical,
-    const std::string& playerLabel
+    const std::string& playerLabel,
+    bool isFaintedThisTurn
 ) {
     const Pokemon& attacker = attackerParty.at(attackerActiveIndex);
     const Pokemon& defender = defenderParty.at(defenderActiveIndex);
@@ -150,7 +151,7 @@ void Battle::GenerateTurnEvents(
                 battleLog.push_back(typeEffectEvent);
             }
 
-            if (isCritical) {
+            if (isCritical && effectiveness != 0.0) {
                 BattleEvent critEvent;
                 critEvent.type = BattleEventType::CRITICAL_HIT;
                 critEvent.message = "It was a critical hit!";
@@ -164,7 +165,7 @@ void Battle::GenerateTurnEvents(
                 battleLog.push_back(followUpEvent);
             }
 
-            if (defender.currentHP <= 0) {
+            if (isFaintedThisTurn) {
                 BattleEvent faintEvent;
                 faintEvent.type = BattleEventType::POKEMON_FAINTED;
                 faintEvent.message = defender.nickname + " fainted!";
@@ -241,7 +242,8 @@ void Battle::Player1Turn(
     const Item& item,
     double effectiveness,
     bool isMissed,
-    bool isCritical
+    bool isCritical,
+    bool isFaintedThisTurn
 ) {
     GenerateTurnEvents(
         player1Party,
@@ -253,7 +255,8 @@ void Battle::Player1Turn(
         effectiveness,
         isMissed,
         isCritical,
-        "Player 1"
+        "Player 1",
+        isFaintedThisTurn
     );
 }
 
@@ -262,7 +265,8 @@ void Battle::Player2Turn(
     const Item& item,
     double effectiveness,
     bool isMissed,
-    bool isCritical
+    bool isCritical,
+    bool isFaintedThisTurn
 ) {
     GenerateTurnEvents(
         player2Party,
@@ -274,6 +278,7 @@ void Battle::Player2Turn(
         effectiveness,
         isMissed,
         isCritical,
-        "Player 2"
+        "Player 2",
+        isFaintedThisTurn
     );
 }

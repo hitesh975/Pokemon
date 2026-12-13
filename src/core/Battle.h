@@ -24,7 +24,8 @@ public:
         const Item& item,
         double effectiveness,
         bool isMissed,
-        bool isCritical
+        bool isCritical,
+        bool isFaintedThisTurn
     );
 
     void Player2Turn(
@@ -32,7 +33,8 @@ public:
         const Item& item,
         double effectiveness,
         bool isMissed,
-        bool isCritical
+        bool isCritical,
+        bool isFaintedThisTurn
     );
 
     bool IsBattleOver() const;
@@ -67,6 +69,7 @@ private:
         double effectiveness,
         bool isMissed,
         bool isCritical,
-        const std::string& playerLabel
+        const std::string& playerLabel,
+        bool isFaintedThisTurn
     );
 };
