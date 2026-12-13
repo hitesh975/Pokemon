@@ -7,6 +7,16 @@
 using namespace std;
 
 
+// Remaining announcements:
+// - Move missed
+// - Critical hit
+// - Damage dealt
+// - Pokémon fainted
+// - Pokémon switched
+// - Pokémon sent out
+// - Battle ended (victory/defeat)
+
+
 Battle::Battle(std::vector<Pokemon>& player1Party,
                std::vector<Pokemon>& player2Party)
     : player1Party(player1Party),
@@ -44,7 +54,9 @@ void Battle::Player1Turn (const Move& move, const Item& item, double effectivene
         if (effectiveness != 1.0) {
             BattleEvent typeEffectEvent;
             typeEffectEvent.type = BattleEventType::TYPE_EFFECTIVENESS;
-            if (effectiveness > 1.0) {
+            if (effectiveness == 0.0) {
+                typeEffectEvent.message = "It had no effect!";
+            } else if (effectiveness > 1.0) {
                 typeEffectEvent.message = "It's super effective!";
             } else if (effectiveness < 1.0) {
                 typeEffectEvent.message = "It's not very effective...";
@@ -118,7 +130,9 @@ void Battle::Player2Turn (const Move& move, const Item& item, double effectivene
         if (effectiveness != 1.0) {
             BattleEvent typeEffectEvent;
             typeEffectEvent.type = BattleEventType::TYPE_EFFECTIVENESS;
-            if (effectiveness > 1.0) {
+            if (effectiveness == 0.0) {
+                typeEffectEvent.message = "It had no effect!";
+            } else if (effectiveness > 1.0) {
                 typeEffectEvent.message = "It's super effective!";
             } else if (effectiveness < 1.0) {
                 typeEffectEvent.message = "It's not very effective...";

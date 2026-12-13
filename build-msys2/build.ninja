@@ -50,8 +50,6 @@ build CMakeFiles/pokemon.dir/src/app/pokemon.cpp.obj: CXX_COMPILER__pokemon_unsc
   INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data -isystem C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/include
   OBJECT_DIR = CMakeFiles\pokemon.dir
   OBJECT_FILE_DIR = CMakeFiles\pokemon.dir\src\app
-  TARGET_COMPILE_PDB = CMakeFiles\pokemon.dir\
-  TARGET_PDB = pokemon.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\pokemon.dir
 
 build CMakeFiles/pokemon.dir/src/core/battleMechanics.cpp.obj: CXX_COMPILER__pokemon_unscanned_ C$:/Users/DELL/Desktop/Projects/Pokemon-1/src/core/battleMechanics.cpp || cmake_object_order_depends_target_pokemon
@@ -60,8 +58,14 @@ build CMakeFiles/pokemon.dir/src/core/battleMechanics.cpp.obj: CXX_COMPILER__pok
   INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data -isystem C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/include
   OBJECT_DIR = CMakeFiles\pokemon.dir
   OBJECT_FILE_DIR = CMakeFiles\pokemon.dir\src\core
-  TARGET_COMPILE_PDB = CMakeFiles\pokemon.dir\
-  TARGET_PDB = pokemon.pdb
+  TARGET_SUPPORT_DIR = CMakeFiles\pokemon.dir
+
+build CMakeFiles/pokemon.dir/src/core/damageCalc.cpp.obj: CXX_COMPILER__pokemon_unscanned_ C$:/Users/DELL/Desktop/Projects/Pokemon-1/src/core/damageCalc.cpp || cmake_object_order_depends_target_pokemon
+  DEP_FILE = CMakeFiles\pokemon.dir\src\core\damageCalc.cpp.obj.d
+  FLAGS = -std=gnu++20
+  INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data -isystem C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/include
+  OBJECT_DIR = CMakeFiles\pokemon.dir
+  OBJECT_FILE_DIR = CMakeFiles\pokemon.dir\src\core
   TARGET_SUPPORT_DIR = CMakeFiles\pokemon.dir
 
 build CMakeFiles/pokemon.dir/src/core/calculateStats.cpp.obj: CXX_COMPILER__pokemon_unscanned_ C$:/Users/DELL/Desktop/Projects/Pokemon-1/src/core/calculateStats.cpp || cmake_object_order_depends_target_pokemon
@@ -70,8 +74,6 @@ build CMakeFiles/pokemon.dir/src/core/calculateStats.cpp.obj: CXX_COMPILER__poke
   INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data -isystem C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/include
   OBJECT_DIR = CMakeFiles\pokemon.dir
   OBJECT_FILE_DIR = CMakeFiles\pokemon.dir\src\core
-  TARGET_COMPILE_PDB = CMakeFiles\pokemon.dir\
-  TARGET_PDB = pokemon.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\pokemon.dir
 
 build CMakeFiles/pokemon.dir/src/core/randomPokemonGenerator.cpp.obj: CXX_COMPILER__pokemon_unscanned_ C$:/Users/DELL/Desktop/Projects/Pokemon-1/src/core/randomPokemonGenerator.cpp || cmake_object_order_depends_target_pokemon
@@ -80,8 +82,6 @@ build CMakeFiles/pokemon.dir/src/core/randomPokemonGenerator.cpp.obj: CXX_COMPIL
   INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data -isystem C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/include
   OBJECT_DIR = CMakeFiles\pokemon.dir
   OBJECT_FILE_DIR = CMakeFiles\pokemon.dir\src\core
-  TARGET_COMPILE_PDB = CMakeFiles\pokemon.dir\
-  TARGET_PDB = pokemon.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\pokemon.dir
 
 build CMakeFiles/pokemon.dir/src/data/gameDataBase.cpp.obj: CXX_COMPILER__pokemon_unscanned_ C$:/Users/DELL/Desktop/Projects/Pokemon-1/src/data/gameDataBase.cpp || cmake_object_order_depends_target_pokemon
@@ -90,8 +90,6 @@ build CMakeFiles/pokemon.dir/src/data/gameDataBase.cpp.obj: CXX_COMPILER__pokemo
   INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data -isystem C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/include
   OBJECT_DIR = CMakeFiles\pokemon.dir
   OBJECT_FILE_DIR = CMakeFiles\pokemon.dir\src\data
-  TARGET_COMPILE_PDB = CMakeFiles\pokemon.dir\
-  TARGET_PDB = pokemon.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\pokemon.dir
 
 build CMakeFiles/pokemon.dir/src/data/loadpokemons.cpp.obj: CXX_COMPILER__pokemon_unscanned_ C$:/Users/DELL/Desktop/Projects/Pokemon-1/src/data/loadpokemons.cpp || cmake_object_order_depends_target_pokemon
@@ -100,8 +98,6 @@ build CMakeFiles/pokemon.dir/src/data/loadpokemons.cpp.obj: CXX_COMPILER__pokemo
   INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data -isystem C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/include
   OBJECT_DIR = CMakeFiles\pokemon.dir
   OBJECT_FILE_DIR = CMakeFiles\pokemon.dir\src\data
-  TARGET_COMPILE_PDB = CMakeFiles\pokemon.dir\
-  TARGET_PDB = pokemon.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\pokemon.dir
 
 build CMakeFiles/pokemon.dir/src/data/loadmoves.cpp.obj: CXX_COMPILER__pokemon_unscanned_ C$:/Users/DELL/Desktop/Projects/Pokemon-1/src/data/loadmoves.cpp || cmake_object_order_depends_target_pokemon
@@ -110,8 +106,6 @@ build CMakeFiles/pokemon.dir/src/data/loadmoves.cpp.obj: CXX_COMPILER__pokemon_u
   INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data -isystem C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/include
   OBJECT_DIR = CMakeFiles\pokemon.dir
   OBJECT_FILE_DIR = CMakeFiles\pokemon.dir\src\data
-  TARGET_COMPILE_PDB = CMakeFiles\pokemon.dir\
-  TARGET_PDB = pokemon.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\pokemon.dir
 
 
@@ -122,15 +116,14 @@ build CMakeFiles/pokemon.dir/src/data/loadmoves.cpp.obj: CXX_COMPILER__pokemon_u
 #############################################
 # Link the executable pokemon.exe
 
-build pokemon.exe: CXX_EXECUTABLE_LINKER__pokemon_ CMakeFiles/pokemon.dir/src/app/pokemon.cpp.obj CMakeFiles/pokemon.dir/src/core/battleMechanics.cpp.obj CMakeFiles/pokemon.dir/src/core/calculateStats.cpp.obj CMakeFiles/pokemon.dir/src/core/randomPokemonGenerator.cpp.obj CMakeFiles/pokemon.dir/src/data/gameDataBase.cpp.obj CMakeFiles/pokemon.dir/src/data/loadpokemons.cpp.obj CMakeFiles/pokemon.dir/src/data/loadmoves.cpp.obj
+build pokemon.exe: CXX_EXECUTABLE_LINKER__pokemon_ CMakeFiles/pokemon.dir/src/app/pokemon.cpp.obj CMakeFiles/pokemon.dir/src/core/battleMechanics.cpp.obj CMakeFiles/pokemon.dir/src/core/damageCalc.cpp.obj CMakeFiles/pokemon.dir/src/core/calculateStats.cpp.obj CMakeFiles/pokemon.dir/src/core/randomPokemonGenerator.cpp.obj CMakeFiles/pokemon.dir/src/data/gameDataBase.cpp.obj CMakeFiles/pokemon.dir/src/data/loadpokemons.cpp.obj CMakeFiles/pokemon.dir/src/data/loadmoves.cpp.obj
   LINK_LIBRARIES = -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
   OBJECT_DIR = CMakeFiles\pokemon.dir
   POST_BUILD = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\DELL\Desktop\Projects\Pokemon-1\build-msys2 && C:\dev\vcpkg\vcpkg.exe z-applocal --target-binary=C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/pokemon.exe --installed-bin-dir=C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/bin"
   PRE_LINK = cd .
-  TARGET_COMPILE_PDB = CMakeFiles\pokemon.dir\
   TARGET_FILE = pokemon.exe
   TARGET_IMPLIB = libpokemon.dll.a
-  TARGET_PDB = pokemon.pdb
+  TARGET_PDB = pokemon.exe.dbg
   TARGET_SUPPORT_DIR = CMakeFiles\pokemon.dir
 
 # =============================================================================
@@ -148,8 +141,6 @@ build CMakeFiles/test_stats.dir/src/tests/test_stats.cpp.obj: CXX_COMPILER__test
   INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core
   OBJECT_DIR = CMakeFiles\test_stats.dir
   OBJECT_FILE_DIR = CMakeFiles\test_stats.dir\src\tests
-  TARGET_COMPILE_PDB = CMakeFiles\test_stats.dir\
-  TARGET_PDB = test_stats.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\test_stats.dir
 
 build CMakeFiles/test_stats.dir/src/core/calculateStats.cpp.obj: CXX_COMPILER__test_stats_unscanned_ C$:/Users/DELL/Desktop/Projects/Pokemon-1/src/core/calculateStats.cpp || cmake_object_order_depends_target_test_stats
@@ -158,8 +149,6 @@ build CMakeFiles/test_stats.dir/src/core/calculateStats.cpp.obj: CXX_COMPILER__t
   INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core
   OBJECT_DIR = CMakeFiles\test_stats.dir
   OBJECT_FILE_DIR = CMakeFiles\test_stats.dir\src\core
-  TARGET_COMPILE_PDB = CMakeFiles\test_stats.dir\
-  TARGET_PDB = test_stats.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\test_stats.dir
 
 
@@ -175,10 +164,9 @@ build test_stats.exe: CXX_EXECUTABLE_LINKER__test_stats_ CMakeFiles/test_stats.d
   OBJECT_DIR = CMakeFiles\test_stats.dir
   POST_BUILD = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\DELL\Desktop\Projects\Pokemon-1\build-msys2 && C:\dev\vcpkg\vcpkg.exe z-applocal --target-binary=C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/test_stats.exe --installed-bin-dir=C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/bin"
   PRE_LINK = cd .
-  TARGET_COMPILE_PDB = CMakeFiles\test_stats.dir\
   TARGET_FILE = test_stats.exe
   TARGET_IMPLIB = libtest_stats.dll.a
-  TARGET_PDB = test_stats.pdb
+  TARGET_PDB = test_stats.exe.dbg
   TARGET_SUPPORT_DIR = CMakeFiles\test_stats.dir
 
 # =============================================================================
@@ -196,8 +184,6 @@ build CMakeFiles/test_pokemons.dir/src/tests/test_pokemons.cpp.obj: CXX_COMPILER
   INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data -isystem C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/include
   OBJECT_DIR = CMakeFiles\test_pokemons.dir
   OBJECT_FILE_DIR = CMakeFiles\test_pokemons.dir\src\tests
-  TARGET_COMPILE_PDB = CMakeFiles\test_pokemons.dir\
-  TARGET_PDB = test_pokemons.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\test_pokemons.dir
 
 build CMakeFiles/test_pokemons.dir/src/data/loadpokemons.cpp.obj: CXX_COMPILER__test_pokemons_unscanned_ C$:/Users/DELL/Desktop/Projects/Pokemon-1/src/data/loadpokemons.cpp || cmake_object_order_depends_target_test_pokemons
@@ -206,8 +192,6 @@ build CMakeFiles/test_pokemons.dir/src/data/loadpokemons.cpp.obj: CXX_COMPILER__
   INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data -isystem C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/include
   OBJECT_DIR = CMakeFiles\test_pokemons.dir
   OBJECT_FILE_DIR = CMakeFiles\test_pokemons.dir\src\data
-  TARGET_COMPILE_PDB = CMakeFiles\test_pokemons.dir\
-  TARGET_PDB = test_pokemons.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\test_pokemons.dir
 
 build CMakeFiles/test_pokemons.dir/src/data/loadmoves.cpp.obj: CXX_COMPILER__test_pokemons_unscanned_ C$:/Users/DELL/Desktop/Projects/Pokemon-1/src/data/loadmoves.cpp || cmake_object_order_depends_target_test_pokemons
@@ -216,8 +200,6 @@ build CMakeFiles/test_pokemons.dir/src/data/loadmoves.cpp.obj: CXX_COMPILER__tes
   INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data -isystem C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/include
   OBJECT_DIR = CMakeFiles\test_pokemons.dir
   OBJECT_FILE_DIR = CMakeFiles\test_pokemons.dir\src\data
-  TARGET_COMPILE_PDB = CMakeFiles\test_pokemons.dir\
-  TARGET_PDB = test_pokemons.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\test_pokemons.dir
 
 
@@ -233,10 +215,9 @@ build test_pokemons.exe: CXX_EXECUTABLE_LINKER__test_pokemons_ CMakeFiles/test_p
   OBJECT_DIR = CMakeFiles\test_pokemons.dir
   POST_BUILD = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\DELL\Desktop\Projects\Pokemon-1\build-msys2 && C:\dev\vcpkg\vcpkg.exe z-applocal --target-binary=C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/test_pokemons.exe --installed-bin-dir=C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/bin"
   PRE_LINK = cd .
-  TARGET_COMPILE_PDB = CMakeFiles\test_pokemons.dir\
   TARGET_FILE = test_pokemons.exe
   TARGET_IMPLIB = libtest_pokemons.dll.a
-  TARGET_PDB = test_pokemons.pdb
+  TARGET_PDB = test_pokemons.exe.dbg
   TARGET_SUPPORT_DIR = CMakeFiles\test_pokemons.dir
 
 # =============================================================================
@@ -254,8 +235,6 @@ build CMakeFiles/test_random_pokemon.dir/src/tests/test_randomPokemonGenerator.c
   INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data -isystem C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/include
   OBJECT_DIR = CMakeFiles\test_random_pokemon.dir
   OBJECT_FILE_DIR = CMakeFiles\test_random_pokemon.dir\src\tests
-  TARGET_COMPILE_PDB = CMakeFiles\test_random_pokemon.dir\
-  TARGET_PDB = test_random_pokemon.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\test_random_pokemon.dir
 
 build CMakeFiles/test_random_pokemon.dir/src/core/randomPokemonGenerator.cpp.obj: CXX_COMPILER__test_random_pokemon_unscanned_ C$:/Users/DELL/Desktop/Projects/Pokemon-1/src/core/randomPokemonGenerator.cpp || cmake_object_order_depends_target_test_random_pokemon
@@ -264,8 +243,6 @@ build CMakeFiles/test_random_pokemon.dir/src/core/randomPokemonGenerator.cpp.obj
   INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data -isystem C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/include
   OBJECT_DIR = CMakeFiles\test_random_pokemon.dir
   OBJECT_FILE_DIR = CMakeFiles\test_random_pokemon.dir\src\core
-  TARGET_COMPILE_PDB = CMakeFiles\test_random_pokemon.dir\
-  TARGET_PDB = test_random_pokemon.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\test_random_pokemon.dir
 
 build CMakeFiles/test_random_pokemon.dir/src/core/calculateStats.cpp.obj: CXX_COMPILER__test_random_pokemon_unscanned_ C$:/Users/DELL/Desktop/Projects/Pokemon-1/src/core/calculateStats.cpp || cmake_object_order_depends_target_test_random_pokemon
@@ -274,8 +251,6 @@ build CMakeFiles/test_random_pokemon.dir/src/core/calculateStats.cpp.obj: CXX_CO
   INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data -isystem C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/include
   OBJECT_DIR = CMakeFiles\test_random_pokemon.dir
   OBJECT_FILE_DIR = CMakeFiles\test_random_pokemon.dir\src\core
-  TARGET_COMPILE_PDB = CMakeFiles\test_random_pokemon.dir\
-  TARGET_PDB = test_random_pokemon.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\test_random_pokemon.dir
 
 build CMakeFiles/test_random_pokemon.dir/src/data/gameDataBase.cpp.obj: CXX_COMPILER__test_random_pokemon_unscanned_ C$:/Users/DELL/Desktop/Projects/Pokemon-1/src/data/gameDataBase.cpp || cmake_object_order_depends_target_test_random_pokemon
@@ -284,8 +259,6 @@ build CMakeFiles/test_random_pokemon.dir/src/data/gameDataBase.cpp.obj: CXX_COMP
   INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data -isystem C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/include
   OBJECT_DIR = CMakeFiles\test_random_pokemon.dir
   OBJECT_FILE_DIR = CMakeFiles\test_random_pokemon.dir\src\data
-  TARGET_COMPILE_PDB = CMakeFiles\test_random_pokemon.dir\
-  TARGET_PDB = test_random_pokemon.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\test_random_pokemon.dir
 
 build CMakeFiles/test_random_pokemon.dir/src/data/loadpokemons.cpp.obj: CXX_COMPILER__test_random_pokemon_unscanned_ C$:/Users/DELL/Desktop/Projects/Pokemon-1/src/data/loadpokemons.cpp || cmake_object_order_depends_target_test_random_pokemon
@@ -294,8 +267,6 @@ build CMakeFiles/test_random_pokemon.dir/src/data/loadpokemons.cpp.obj: CXX_COMP
   INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data -isystem C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/include
   OBJECT_DIR = CMakeFiles\test_random_pokemon.dir
   OBJECT_FILE_DIR = CMakeFiles\test_random_pokemon.dir\src\data
-  TARGET_COMPILE_PDB = CMakeFiles\test_random_pokemon.dir\
-  TARGET_PDB = test_random_pokemon.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\test_random_pokemon.dir
 
 build CMakeFiles/test_random_pokemon.dir/src/data/loadmoves.cpp.obj: CXX_COMPILER__test_random_pokemon_unscanned_ C$:/Users/DELL/Desktop/Projects/Pokemon-1/src/data/loadmoves.cpp || cmake_object_order_depends_target_test_random_pokemon
@@ -304,8 +275,6 @@ build CMakeFiles/test_random_pokemon.dir/src/data/loadmoves.cpp.obj: CXX_COMPILE
   INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data -isystem C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/include
   OBJECT_DIR = CMakeFiles\test_random_pokemon.dir
   OBJECT_FILE_DIR = CMakeFiles\test_random_pokemon.dir\src\data
-  TARGET_COMPILE_PDB = CMakeFiles\test_random_pokemon.dir\
-  TARGET_PDB = test_random_pokemon.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\test_random_pokemon.dir
 
 
@@ -321,10 +290,9 @@ build test_random_pokemon.exe: CXX_EXECUTABLE_LINKER__test_random_pokemon_ CMake
   OBJECT_DIR = CMakeFiles\test_random_pokemon.dir
   POST_BUILD = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\DELL\Desktop\Projects\Pokemon-1\build-msys2 && C:\dev\vcpkg\vcpkg.exe z-applocal --target-binary=C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/test_random_pokemon.exe --installed-bin-dir=C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/bin"
   PRE_LINK = cd .
-  TARGET_COMPILE_PDB = CMakeFiles\test_random_pokemon.dir\
   TARGET_FILE = test_random_pokemon.exe
   TARGET_IMPLIB = libtest_random_pokemon.dll.a
-  TARGET_PDB = test_random_pokemon.pdb
+  TARGET_PDB = test_random_pokemon.exe.dbg
   TARGET_SUPPORT_DIR = CMakeFiles\test_random_pokemon.dir
 
 # =============================================================================
@@ -342,8 +310,6 @@ build CMakeFiles/test_battle_mechanics.dir/src/tests/test_battleMechanics.cpp.ob
   INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data -isystem C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/include
   OBJECT_DIR = CMakeFiles\test_battle_mechanics.dir
   OBJECT_FILE_DIR = CMakeFiles\test_battle_mechanics.dir\src\tests
-  TARGET_COMPILE_PDB = CMakeFiles\test_battle_mechanics.dir\
-  TARGET_PDB = test_battle_mechanics.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\test_battle_mechanics.dir
 
 build CMakeFiles/test_battle_mechanics.dir/src/core/battleMechanics.cpp.obj: CXX_COMPILER__test_battle_mechanics_unscanned_ C$:/Users/DELL/Desktop/Projects/Pokemon-1/src/core/battleMechanics.cpp || cmake_object_order_depends_target_test_battle_mechanics
@@ -352,8 +318,6 @@ build CMakeFiles/test_battle_mechanics.dir/src/core/battleMechanics.cpp.obj: CXX
   INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data -isystem C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/include
   OBJECT_DIR = CMakeFiles\test_battle_mechanics.dir
   OBJECT_FILE_DIR = CMakeFiles\test_battle_mechanics.dir\src\core
-  TARGET_COMPILE_PDB = CMakeFiles\test_battle_mechanics.dir\
-  TARGET_PDB = test_battle_mechanics.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\test_battle_mechanics.dir
 
 build CMakeFiles/test_battle_mechanics.dir/src/core/randomPokemonGenerator.cpp.obj: CXX_COMPILER__test_battle_mechanics_unscanned_ C$:/Users/DELL/Desktop/Projects/Pokemon-1/src/core/randomPokemonGenerator.cpp || cmake_object_order_depends_target_test_battle_mechanics
@@ -362,8 +326,6 @@ build CMakeFiles/test_battle_mechanics.dir/src/core/randomPokemonGenerator.cpp.o
   INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data -isystem C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/include
   OBJECT_DIR = CMakeFiles\test_battle_mechanics.dir
   OBJECT_FILE_DIR = CMakeFiles\test_battle_mechanics.dir\src\core
-  TARGET_COMPILE_PDB = CMakeFiles\test_battle_mechanics.dir\
-  TARGET_PDB = test_battle_mechanics.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\test_battle_mechanics.dir
 
 build CMakeFiles/test_battle_mechanics.dir/src/core/calculateStats.cpp.obj: CXX_COMPILER__test_battle_mechanics_unscanned_ C$:/Users/DELL/Desktop/Projects/Pokemon-1/src/core/calculateStats.cpp || cmake_object_order_depends_target_test_battle_mechanics
@@ -372,8 +334,6 @@ build CMakeFiles/test_battle_mechanics.dir/src/core/calculateStats.cpp.obj: CXX_
   INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data -isystem C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/include
   OBJECT_DIR = CMakeFiles\test_battle_mechanics.dir
   OBJECT_FILE_DIR = CMakeFiles\test_battle_mechanics.dir\src\core
-  TARGET_COMPILE_PDB = CMakeFiles\test_battle_mechanics.dir\
-  TARGET_PDB = test_battle_mechanics.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\test_battle_mechanics.dir
 
 build CMakeFiles/test_battle_mechanics.dir/src/data/gameDataBase.cpp.obj: CXX_COMPILER__test_battle_mechanics_unscanned_ C$:/Users/DELL/Desktop/Projects/Pokemon-1/src/data/gameDataBase.cpp || cmake_object_order_depends_target_test_battle_mechanics
@@ -382,8 +342,6 @@ build CMakeFiles/test_battle_mechanics.dir/src/data/gameDataBase.cpp.obj: CXX_CO
   INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data -isystem C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/include
   OBJECT_DIR = CMakeFiles\test_battle_mechanics.dir
   OBJECT_FILE_DIR = CMakeFiles\test_battle_mechanics.dir\src\data
-  TARGET_COMPILE_PDB = CMakeFiles\test_battle_mechanics.dir\
-  TARGET_PDB = test_battle_mechanics.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\test_battle_mechanics.dir
 
 build CMakeFiles/test_battle_mechanics.dir/src/data/loadpokemons.cpp.obj: CXX_COMPILER__test_battle_mechanics_unscanned_ C$:/Users/DELL/Desktop/Projects/Pokemon-1/src/data/loadpokemons.cpp || cmake_object_order_depends_target_test_battle_mechanics
@@ -392,8 +350,6 @@ build CMakeFiles/test_battle_mechanics.dir/src/data/loadpokemons.cpp.obj: CXX_CO
   INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data -isystem C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/include
   OBJECT_DIR = CMakeFiles\test_battle_mechanics.dir
   OBJECT_FILE_DIR = CMakeFiles\test_battle_mechanics.dir\src\data
-  TARGET_COMPILE_PDB = CMakeFiles\test_battle_mechanics.dir\
-  TARGET_PDB = test_battle_mechanics.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\test_battle_mechanics.dir
 
 build CMakeFiles/test_battle_mechanics.dir/src/data/loadmoves.cpp.obj: CXX_COMPILER__test_battle_mechanics_unscanned_ C$:/Users/DELL/Desktop/Projects/Pokemon-1/src/data/loadmoves.cpp || cmake_object_order_depends_target_test_battle_mechanics
@@ -402,8 +358,6 @@ build CMakeFiles/test_battle_mechanics.dir/src/data/loadmoves.cpp.obj: CXX_COMPI
   INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data -isystem C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/include
   OBJECT_DIR = CMakeFiles\test_battle_mechanics.dir
   OBJECT_FILE_DIR = CMakeFiles\test_battle_mechanics.dir\src\data
-  TARGET_COMPILE_PDB = CMakeFiles\test_battle_mechanics.dir\
-  TARGET_PDB = test_battle_mechanics.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\test_battle_mechanics.dir
 
 
@@ -419,11 +373,53 @@ build test_battle_mechanics.exe: CXX_EXECUTABLE_LINKER__test_battle_mechanics_ C
   OBJECT_DIR = CMakeFiles\test_battle_mechanics.dir
   POST_BUILD = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\DELL\Desktop\Projects\Pokemon-1\build-msys2 && C:\dev\vcpkg\vcpkg.exe z-applocal --target-binary=C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/test_battle_mechanics.exe --installed-bin-dir=C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/bin"
   PRE_LINK = cd .
-  TARGET_COMPILE_PDB = CMakeFiles\test_battle_mechanics.dir\
   TARGET_FILE = test_battle_mechanics.exe
   TARGET_IMPLIB = libtest_battle_mechanics.dll.a
-  TARGET_PDB = test_battle_mechanics.pdb
+  TARGET_PDB = test_battle_mechanics.exe.dbg
   TARGET_SUPPORT_DIR = CMakeFiles\test_battle_mechanics.dir
+
+# =============================================================================
+# Object build statements for EXECUTABLE target test_damage_calc
+
+
+#############################################
+# Order-only phony target for test_damage_calc
+
+build cmake_object_order_depends_target_test_damage_calc: phony || .
+
+build CMakeFiles/test_damage_calc.dir/src/tests/test_damageCalc.cpp.obj: CXX_COMPILER__test_damage_calc_unscanned_ C$:/Users/DELL/Desktop/Projects/Pokemon-1/src/tests/test_damageCalc.cpp || cmake_object_order_depends_target_test_damage_calc
+  DEP_FILE = CMakeFiles\test_damage_calc.dir\src\tests\test_damageCalc.cpp.obj.d
+  FLAGS = -std=gnu++20
+  INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data
+  OBJECT_DIR = CMakeFiles\test_damage_calc.dir
+  OBJECT_FILE_DIR = CMakeFiles\test_damage_calc.dir\src\tests
+  TARGET_SUPPORT_DIR = CMakeFiles\test_damage_calc.dir
+
+build CMakeFiles/test_damage_calc.dir/src/core/damageCalc.cpp.obj: CXX_COMPILER__test_damage_calc_unscanned_ C$:/Users/DELL/Desktop/Projects/Pokemon-1/src/core/damageCalc.cpp || cmake_object_order_depends_target_test_damage_calc
+  DEP_FILE = CMakeFiles\test_damage_calc.dir\src\core\damageCalc.cpp.obj.d
+  FLAGS = -std=gnu++20
+  INCLUDES = -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/core -IC:/Users/DELL/Desktop/Projects/Pokemon-1/src/data
+  OBJECT_DIR = CMakeFiles\test_damage_calc.dir
+  OBJECT_FILE_DIR = CMakeFiles\test_damage_calc.dir\src\core
+  TARGET_SUPPORT_DIR = CMakeFiles\test_damage_calc.dir
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target test_damage_calc
+
+
+#############################################
+# Link the executable test_damage_calc.exe
+
+build test_damage_calc.exe: CXX_EXECUTABLE_LINKER__test_damage_calc_ CMakeFiles/test_damage_calc.dir/src/tests/test_damageCalc.cpp.obj CMakeFiles/test_damage_calc.dir/src/core/damageCalc.cpp.obj
+  LINK_LIBRARIES = -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
+  OBJECT_DIR = CMakeFiles\test_damage_calc.dir
+  POST_BUILD = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\DELL\Desktop\Projects\Pokemon-1\build-msys2 && C:\dev\vcpkg\vcpkg.exe z-applocal --target-binary=C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/test_damage_calc.exe --installed-bin-dir=C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/vcpkg_installed/x64-mingw-dynamic/bin"
+  PRE_LINK = cd .
+  TARGET_FILE = test_damage_calc.exe
+  TARGET_IMPLIB = libtest_damage_calc.dll.a
+  TARGET_PDB = test_damage_calc.exe.dbg
+  TARGET_SUPPORT_DIR = CMakeFiles\test_damage_calc.dir
 
 
 #############################################
@@ -461,6 +457,8 @@ build pokemon: phony pokemon.exe
 
 build test_battle_mechanics: phony test_battle_mechanics.exe
 
+build test_damage_calc: phony test_damage_calc.exe
+
 build test_pokemons: phony test_pokemons.exe
 
 build test_random_pokemon: phony test_random_pokemon.exe
@@ -475,7 +473,7 @@ build test_stats: phony test_stats.exe
 #############################################
 # Folder: C:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2
 
-build all: phony pokemon.exe test_stats.exe test_pokemons.exe test_random_pokemon.exe test_battle_mechanics.exe
+build all: phony pokemon.exe test_stats.exe test_pokemons.exe test_random_pokemon.exe test_battle_mechanics.exe test_damage_calc.exe
 
 # =============================================================================
 # Built-in targets
@@ -484,14 +482,14 @@ build all: phony pokemon.exe test_stats.exe test_pokemons.exe test_random_pokemo
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja C$:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/cmake_install.cmake: RERUN_CMAKE | C$:/Users/DELL/Desktop/Projects/Pokemon-1/CMakeLists.txt C$:/Users/DELL/Desktop/Projects/Pokemon-1/vcpkg.json C$:/dev/vcpkg/scripts/buildsystems/vcpkg.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeCCompiler.cmake.in C$:/msys64/ucrt64/share/cmake/Modules/CMakeCCompilerABI.c C$:/msys64/ucrt64/share/cmake/Modules/CMakeCInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeCXXCompiler.cmake.in C$:/msys64/ucrt64/share/cmake/Modules/CMakeCXXCompilerABI.cpp C$:/msys64/ucrt64/share/cmake/Modules/CMakeCXXInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeCommonLanguageInclude.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeCompilerIdDetection.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeDependentOption.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeDetermineCCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeDetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeDetermineCompilerABI.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeDetermineCompilerId.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeDetermineCompilerSupport.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeDetermineRCCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeDetermineSystem.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeFindBinUtils.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeGenericSystem.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeInitializeConfigs.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeLanguageInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeNinjaFindMake.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeParseImplicitIncludeInfo.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeParseImplicitLinkInfo.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeParseLibraryArchitecture.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeRCCompiler.cmake.in C$:/msys64/ucrt64/share/cmake/Modules/CMakeRCInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeSystem.cmake.in C$:/msys64/ucrt64/share/cmake/Modules/CMakeSystemSpecificInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeTestCCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeTestCXXCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeTestCompilerCommon.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeTestRCCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/ADSP-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/ARMCC-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/ARMClang-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/AdaptiveCpp-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/AppleClang-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Borland-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Bruce-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Clang-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Clang-DetermineCompilerInternal.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Compaq-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Cray-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/CrayClang-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/DPClang-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Diab-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Embarcadero-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Fujitsu-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/GHS-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/GNU-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/GNU-C.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/GNU-CXX-CXXImportStd.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/GNU-CXX.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/GNU-FindBinUtils.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/GNU.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/HP-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/HP-CXX-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/IAR-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/IBMCPP-C-DetermineVersionInternal.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/IBMClang-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Intel-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/LCC-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/MSVC-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/NVHPC-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/NVIDIA-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/OrangeC-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/PGI-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/PathScale-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/PellesC-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Renesas-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/SCO-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/SDCC-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/SunPro-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/TI-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/TIClang-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Tasking-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/TinyCC-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/VisualAge-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Watcom-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/XL-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/XL-CXX-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/XLClang-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/zOS-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/FindPackageHandleStandardArgs.cmake C$:/msys64/ucrt64/share/cmake/Modules/FindPackageMessage.cmake C$:/msys64/ucrt64/share/cmake/Modules/Internal/CMakeCLinkerInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/Internal/CMakeDetermineLinkerId.cmake C$:/msys64/ucrt64/share/cmake/Modules/Internal/CMakeInspectCLinker.cmake C$:/msys64/ucrt64/share/cmake/Modules/Internal/CMakeInspectCXXLinker.cmake C$:/msys64/ucrt64/share/cmake/Modules/Internal/FeatureTesting.cmake C$:/msys64/ucrt64/share/cmake/Modules/Linker/GNU-C.cmake C$:/msys64/ucrt64/share/cmake/Modules/Linker/GNU-CXX.cmake C$:/msys64/ucrt64/share/cmake/Modules/Linker/GNU.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Linker/GNU.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Linker/Windows-GNU-C.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Linker/Windows-GNU-CXX.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Linker/Windows-GNU.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-Determine-CXX.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-GNU-C-ABI.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-GNU-C.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-GNU-CXX-ABI.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-GNU-CXX.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-GNU.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-Initialize.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-windres.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/WindowsPaths.cmake CMakeCache.txt CMakeFiles/4.5.1/CMakeCCompiler.cmake CMakeFiles/4.5.1/CMakeCXXCompiler.cmake CMakeFiles/4.5.1/CMakeRCCompiler.cmake CMakeFiles/4.5.1/CMakeSystem.cmake vcpkg_installed/x64-mingw-dynamic/share/nlohmann_json/nlohmann_jsonConfig.cmake vcpkg_installed/x64-mingw-dynamic/share/nlohmann_json/nlohmann_jsonConfigVersion.cmake vcpkg_installed/x64-mingw-dynamic/share/nlohmann_json/nlohmann_jsonTargets.cmake
+build build.ninja C$:/Users/DELL/Desktop/Projects/Pokemon-1/build-msys2/cmake_install.cmake: RERUN_CMAKE | C$:/Users/DELL/Desktop/Projects/Pokemon-1/CMakeLists.txt C$:/Users/DELL/Desktop/Projects/Pokemon-1/vcpkg.json C$:/dev/vcpkg/scripts/buildsystems/vcpkg.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeCInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeCXXInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeCommonLanguageInclude.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeDependentOption.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeGenericSystem.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeInitializeConfigs.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeLanguageInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeRCInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeSystemSpecificInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/GNU-C.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/GNU-CXX.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/GNU.cmake C$:/msys64/ucrt64/share/cmake/Modules/FindPackageHandleStandardArgs.cmake C$:/msys64/ucrt64/share/cmake/Modules/FindPackageMessage.cmake C$:/msys64/ucrt64/share/cmake/Modules/Internal/CMakeCLinkerInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/Linker/GNU-C.cmake C$:/msys64/ucrt64/share/cmake/Modules/Linker/GNU-CXX.cmake C$:/msys64/ucrt64/share/cmake/Modules/Linker/GNU.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Linker/GNU.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Linker/Windows-GNU-C.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Linker/Windows-GNU-CXX.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Linker/Windows-GNU.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-GNU-C-ABI.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-GNU-C.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-GNU-CXX-ABI.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-GNU-CXX.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-GNU.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-Initialize.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-windres.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/WindowsPaths.cmake CMakeCache.txt CMakeFiles/4.5.1/CMakeCCompiler.cmake CMakeFiles/4.5.1/CMakeCXXCompiler.cmake CMakeFiles/4.5.1/CMakeRCCompiler.cmake CMakeFiles/4.5.1/CMakeSystem.cmake vcpkg_installed/x64-mingw-dynamic/share/nlohmann_json/nlohmann_jsonConfig.cmake vcpkg_installed/x64-mingw-dynamic/share/nlohmann_json/nlohmann_jsonConfigVersion.cmake vcpkg_installed/x64-mingw-dynamic/share/nlohmann_json/nlohmann_jsonTargets.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build C$:/Users/DELL/Desktop/Projects/Pokemon-1/CMakeLists.txt C$:/Users/DELL/Desktop/Projects/Pokemon-1/vcpkg.json C$:/dev/vcpkg/scripts/buildsystems/vcpkg.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeCCompiler.cmake.in C$:/msys64/ucrt64/share/cmake/Modules/CMakeCCompilerABI.c C$:/msys64/ucrt64/share/cmake/Modules/CMakeCInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeCXXCompiler.cmake.in C$:/msys64/ucrt64/share/cmake/Modules/CMakeCXXCompilerABI.cpp C$:/msys64/ucrt64/share/cmake/Modules/CMakeCXXInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeCommonLanguageInclude.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeCompilerIdDetection.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeDependentOption.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeDetermineCCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeDetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeDetermineCompilerABI.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeDetermineCompilerId.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeDetermineCompilerSupport.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeDetermineRCCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeDetermineSystem.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeFindBinUtils.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeGenericSystem.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeInitializeConfigs.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeLanguageInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeNinjaFindMake.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeParseImplicitIncludeInfo.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeParseImplicitLinkInfo.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeParseLibraryArchitecture.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeRCCompiler.cmake.in C$:/msys64/ucrt64/share/cmake/Modules/CMakeRCInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeSystem.cmake.in C$:/msys64/ucrt64/share/cmake/Modules/CMakeSystemSpecificInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeTestCCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeTestCXXCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeTestCompilerCommon.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeTestRCCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/ADSP-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/ARMCC-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/ARMClang-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/AdaptiveCpp-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/AppleClang-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Borland-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Bruce-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Clang-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Clang-DetermineCompilerInternal.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Compaq-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Cray-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/CrayClang-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/DPClang-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Diab-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Embarcadero-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Fujitsu-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/GHS-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/GNU-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/GNU-C.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/GNU-CXX-CXXImportStd.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/GNU-CXX.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/GNU-FindBinUtils.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/GNU.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/HP-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/HP-CXX-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/IAR-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/IBMCPP-C-DetermineVersionInternal.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/IBMClang-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Intel-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/LCC-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/MSVC-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/NVHPC-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/NVIDIA-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/OrangeC-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/PGI-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/PathScale-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/PellesC-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Renesas-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/SCO-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/SDCC-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/SunPro-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/TI-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/TIClang-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Tasking-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/TinyCC-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/VisualAge-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/Watcom-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/XL-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/XL-CXX-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/XLClang-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/zOS-C-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake C$:/msys64/ucrt64/share/cmake/Modules/FindPackageHandleStandardArgs.cmake C$:/msys64/ucrt64/share/cmake/Modules/FindPackageMessage.cmake C$:/msys64/ucrt64/share/cmake/Modules/Internal/CMakeCLinkerInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/Internal/CMakeDetermineLinkerId.cmake C$:/msys64/ucrt64/share/cmake/Modules/Internal/CMakeInspectCLinker.cmake C$:/msys64/ucrt64/share/cmake/Modules/Internal/CMakeInspectCXXLinker.cmake C$:/msys64/ucrt64/share/cmake/Modules/Internal/FeatureTesting.cmake C$:/msys64/ucrt64/share/cmake/Modules/Linker/GNU-C.cmake C$:/msys64/ucrt64/share/cmake/Modules/Linker/GNU-CXX.cmake C$:/msys64/ucrt64/share/cmake/Modules/Linker/GNU.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Linker/GNU.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Linker/Windows-GNU-C.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Linker/Windows-GNU-CXX.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Linker/Windows-GNU.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-Determine-CXX.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-GNU-C-ABI.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-GNU-C.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-GNU-CXX-ABI.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-GNU-CXX.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-GNU.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-Initialize.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-windres.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/WindowsPaths.cmake CMakeCache.txt CMakeFiles/4.5.1/CMakeCCompiler.cmake CMakeFiles/4.5.1/CMakeCXXCompiler.cmake CMakeFiles/4.5.1/CMakeRCCompiler.cmake CMakeFiles/4.5.1/CMakeSystem.cmake vcpkg_installed/x64-mingw-dynamic/share/nlohmann_json/nlohmann_jsonConfig.cmake vcpkg_installed/x64-mingw-dynamic/share/nlohmann_json/nlohmann_jsonConfigVersion.cmake vcpkg_installed/x64-mingw-dynamic/share/nlohmann_json/nlohmann_jsonTargets.cmake: phony
+build C$:/Users/DELL/Desktop/Projects/Pokemon-1/CMakeLists.txt C$:/Users/DELL/Desktop/Projects/Pokemon-1/vcpkg.json C$:/dev/vcpkg/scripts/buildsystems/vcpkg.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeCInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeCXXInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeCommonLanguageInclude.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeDependentOption.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeGenericSystem.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeInitializeConfigs.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeLanguageInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeRCInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeSystemSpecificInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/GNU-C.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/GNU-CXX.cmake C$:/msys64/ucrt64/share/cmake/Modules/Compiler/GNU.cmake C$:/msys64/ucrt64/share/cmake/Modules/FindPackageHandleStandardArgs.cmake C$:/msys64/ucrt64/share/cmake/Modules/FindPackageMessage.cmake C$:/msys64/ucrt64/share/cmake/Modules/Internal/CMakeCLinkerInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/msys64/ucrt64/share/cmake/Modules/Linker/GNU-C.cmake C$:/msys64/ucrt64/share/cmake/Modules/Linker/GNU-CXX.cmake C$:/msys64/ucrt64/share/cmake/Modules/Linker/GNU.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Linker/GNU.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Linker/Windows-GNU-C.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Linker/Windows-GNU-CXX.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Linker/Windows-GNU.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-GNU-C-ABI.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-GNU-C.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-GNU-CXX-ABI.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-GNU-CXX.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-GNU.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-Initialize.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows-windres.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/Windows.cmake C$:/msys64/ucrt64/share/cmake/Modules/Platform/WindowsPaths.cmake CMakeCache.txt CMakeFiles/4.5.1/CMakeCCompiler.cmake CMakeFiles/4.5.1/CMakeCXXCompiler.cmake CMakeFiles/4.5.1/CMakeRCCompiler.cmake CMakeFiles/4.5.1/CMakeSystem.cmake vcpkg_installed/x64-mingw-dynamic/share/nlohmann_json/nlohmann_jsonConfig.cmake vcpkg_installed/x64-mingw-dynamic/share/nlohmann_json/nlohmann_jsonConfigVersion.cmake vcpkg_installed/x64-mingw-dynamic/share/nlohmann_json/nlohmann_jsonTargets.cmake: phony
 
 
 #############################################
