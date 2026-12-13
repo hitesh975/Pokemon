@@ -8,17 +8,15 @@ using namespace std;
 
 
 // Remaining announcements:
-// - Move missed
-// - Critical hit
-// - Damage dealt
-// - Pokémon fainted
-// - Pokémon switched
-// - Pokémon sent out
-// - Battle ended (victory/defeat)
+// - Damage dealt (later)
+// - Pokémon switched (need a helper function?)
+// - Pokémon sent out (not applicable rn)
+// - Battle ended (victory/defeat) (dependent on pokemon switching helper if it exists)
 
 
 Battle::Battle(std::vector<Pokemon>& player1Party,
-               std::vector<Pokemon>& player2Party)
+               std::vector<Pokemon>& player2Party
+            )
     : player1Party(player1Party),
       player2Party(player2Party),
       player1ActiveIndex(0),
@@ -42,7 +40,13 @@ void Battle::StartBattle() {
     battleLog.push_back(event);
 }
 
-void Battle::Player1Turn (const Move& move, const Item& item, double effectiveness) {
+void Battle::Player1Turn (
+    const Move& move, 
+    const Item& item, 
+    double effectiveness, 
+    bool isMissed, 
+    bool isCritical
+) {
     //used move
     if (move.name != "") {
         BattleEvent event;
@@ -50,27 +54,50 @@ void Battle::Player1Turn (const Move& move, const Item& item, double effectivene
         event.message = player1Party.at(player1ActiveIndex).nickname + " used " + move.name + "!";
         battleLog.push_back(event);
 
-        //display type effectivenes
-        if (effectiveness != 1.0) {
-            BattleEvent typeEffectEvent;
-            typeEffectEvent.type = BattleEventType::TYPE_EFFECTIVENESS;
-            if (effectiveness == 0.0) {
-                typeEffectEvent.message = "It had no effect!";
-            } else if (effectiveness > 1.0) {
-                typeEffectEvent.message = "It's super effective!";
-            } else if (effectiveness < 1.0) {
-                typeEffectEvent.message = "It's not very effective...";
+        if (isMissed) {
+            BattleEvent missEvent;
+            missEvent.type = BattleEventType::MOVE_MISSED;
+            missEvent.message = "It missed!";
+            battleLog.push_back(missEvent);
+        } else {
+            //display type effectivenes
+            if (effectiveness != 1.0) {
+                BattleEvent typeEffectEvent;
+                typeEffectEvent.type = BattleEventType::TYPE_EFFECTIVENESS;
+                if (effectiveness == 0.0) {
+                    typeEffectEvent.message = "It had no effect!";
+                } else if (effectiveness > 1.0) {
+                    typeEffectEvent.message = "It's super effective!";
+                } else if (effectiveness < 1.0) {
+                    typeEffectEvent.message = "It's not very effective...";
+                }
+                battleLog.push_back(typeEffectEvent);
             }
-            battleLog.push_back(typeEffectEvent);
-        }
-        //display follow up announcements
-        if (!move.followUpMessage.empty()) {
-            BattleEvent followUpEvent;
-            followUpEvent.type = BattleEventType::FOLLOW_UP_ANNOUNCEMENT;
-            followUpEvent.message = move.followUpMessage;
-            battleLog.push_back(followUpEvent);
-        }
 
+            if (isCritical) {
+                BattleEvent critEvent;
+                critEvent.type = BattleEventType::CRITICAL_HIT;
+                critEvent.message = "It was a critical hit!";
+                battleLog.push_back(critEvent);
+            }
+
+            
+            //display follow up announcements
+            if (!move.followUpMessage.empty()) {
+                BattleEvent followUpEvent;
+                followUpEvent.type = BattleEventType::FOLLOW_UP_ANNOUNCEMENT;
+                followUpEvent.message = move.followUpMessage;
+                battleLog.push_back(followUpEvent);
+            }
+
+            if (player2Party.at(player2ActiveIndex).currentHP <= 0) {
+                BattleEvent faintEvent;
+                faintEvent.type = BattleEventType::POKEMON_FAINTED;
+                faintEvent.message = player2Party.at(player2ActiveIndex).nickname + " fainted!";
+                battleLog.push_back(faintEvent);
+            }
+
+        }
     } else if (item.name != "") {
         BattleEvent event;
         event.type = BattleEventType::ITEM_USED;
@@ -118,7 +145,17 @@ void Battle::Player1Turn (const Move& move, const Item& item, double effectivene
     }
 }
 
-void Battle::Player2Turn (const Move& move, const Item& item, double effectiveness) {
+
+
+
+
+void Battle::Player2Turn (
+    const Move& move, 
+    const Item& item, 
+    double effectiveness, 
+    bool isMissed, 
+    bool isCritical
+) {
     //used move
     if (move.name != "") {
         BattleEvent event;
@@ -126,27 +163,49 @@ void Battle::Player2Turn (const Move& move, const Item& item, double effectivene
         event.message = player2Party.at(player2ActiveIndex).nickname + " used " + move.name + "!";
         battleLog.push_back(event);
 
-        //display type effectivenes
-        if (effectiveness != 1.0) {
-            BattleEvent typeEffectEvent;
-            typeEffectEvent.type = BattleEventType::TYPE_EFFECTIVENESS;
-            if (effectiveness == 0.0) {
-                typeEffectEvent.message = "It had no effect!";
-            } else if (effectiveness > 1.0) {
-                typeEffectEvent.message = "It's super effective!";
-            } else if (effectiveness < 1.0) {
-                typeEffectEvent.message = "It's not very effective...";
-            }
-            battleLog.push_back(typeEffectEvent);
-        }
 
-        //display follow up announcements
-        if (!move.followUpMessage.empty()) {
-            BattleEvent followUpEvent;
-            followUpEvent.type = BattleEventType::FOLLOW_UP_ANNOUNCEMENT;
-            followUpEvent.message = move.followUpMessage;
-            battleLog.push_back(followUpEvent);
-        }
+        if (isMissed) {
+            BattleEvent missEvent;
+            missEvent.type = BattleEventType::MOVE_MISSED;
+            missEvent.message = "It missed!";
+            battleLog.push_back(missEvent);
+        } else {
+            //display type effectivenes
+            if (effectiveness != 1.0) {
+                BattleEvent typeEffectEvent;
+                typeEffectEvent.type = BattleEventType::TYPE_EFFECTIVENESS;
+                if (effectiveness == 0.0) {
+                    typeEffectEvent.message = "It had no effect!";
+                } else if (effectiveness > 1.0) {
+                    typeEffectEvent.message = "It's super effective!";
+                } else if (effectiveness < 1.0) {
+                    typeEffectEvent.message = "It's not very effective...";
+                }
+                battleLog.push_back(typeEffectEvent);
+            }
+
+            if (isCritical) {
+                BattleEvent critEvent;
+                critEvent.type = BattleEventType::CRITICAL_HIT;
+                critEvent.message = "It was a critical hit!";
+                battleLog.push_back(critEvent);
+            }
+
+            //display follow up announcements
+            if (!move.followUpMessage.empty()) {
+                BattleEvent followUpEvent;
+                followUpEvent.type = BattleEventType::FOLLOW_UP_ANNOUNCEMENT;
+                followUpEvent.message = move.followUpMessage;
+                battleLog.push_back(followUpEvent);
+            }
+
+            if (player1Party.at(player1ActiveIndex).currentHP <= 0) {
+                BattleEvent faintEvent;
+                faintEvent.type = BattleEventType::POKEMON_FAINTED;
+                faintEvent.message = player1Party.at(player1ActiveIndex).nickname + " fainted!";
+                battleLog.push_back(faintEvent);
+            }
+        }    
     } else if (item.name != "") {
         BattleEvent event;
         event.type = BattleEventType::ITEM_USED;

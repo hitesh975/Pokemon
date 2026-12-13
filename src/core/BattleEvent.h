@@ -15,6 +15,7 @@ enum class BattleEventType {
     FOLLOW_UP_ANNOUNCEMENT,
     ITEM_EFFECT,
     TYPE_EFFECTIVENESS,
+    CRITICAL_HIT
 };
 
 struct BattleEvent {
