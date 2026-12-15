@@ -9,6 +9,8 @@
 #include "item.h"
 #include "randomPokemonGenerator.h"
 #include "switchReason.h"
+#include "endTurnInfo.h"
+#include "turnEvents.h"
 
 class Battle {
 public:
@@ -43,12 +45,19 @@ public:
     void Player1Switch(int newIndex, SwitchReason reason);
     void Player2Switch(int newIndex, SwitchReason reason);
 
+    void GenerateTurnEvents(const TurnEvents& turnEvents);
+
+    void GenerateEndTurnEvents(
+        const std::vector<EndTurnInfo>& endTurnInfo
+    );
+
 private:
     std::vector<Pokemon>& player1Party;
     std::vector<Pokemon>& player2Party;
 
     int player1ActiveIndex;
     int player2ActiveIndex;
+    bool battleEnded;
 
     std::vector<BattleEvent> battleLog;
 
@@ -62,14 +71,15 @@ private:
     void GenerateTurnEvents(
         const std::vector<Pokemon>& attackerParty,
         int attackerActiveIndex,
-        const std::vector<Pokemon>& defenderParty,
-        int defenderActiveIndex,
+        std::vector<Pokemon>& defenderParty,
+        int& defenderActiveIndex,
         const Move& move,
         const Item& item,
         double effectiveness,
         bool isMissed,
         bool isCritical,
         const std::string& playerLabel,
+        const std::string& winnerLabel,
         bool isFaintedThisTurn
     );
 };
