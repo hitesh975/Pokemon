@@ -20,10 +20,6 @@ void pauseForUi() {
     std::this_thread::sleep_for(std::chrono::milliseconds(650));
 }
 
-bool hasCategory(const Move& move, MoveCategory category) {
-    return std::find(move.categories.begin(), move.categories.end(), category) != move.categories.end();
-}
-
 double getStageMultiplier(int stage) {
     if (stage >= 0) {
         return (2.0 + stage) / 2.0;
@@ -178,7 +174,7 @@ int TextBasedBattle::calculatePhysicalDamage(
     const Pokemon& defender,
     const Move& move
 ) const {
-    if (!hasCategory(move, MoveCategory::PHYSICAL) || move.power <= 0) {
+    if (move.category != MoveCategory::PHYSICAL || move.power <= 0) {
         return 0;
     }
 
@@ -217,7 +213,7 @@ int TextBasedBattle::calculateSpecialDamage(
     const Pokemon& defender,
     const Move& move
 ) const {
-    if (!hasCategory(move, MoveCategory::SPECIAL) || move.power <= 0) {
+    if (move.category != MoveCategory::SPECIAL || move.power <= 0) {
         return 0;
     }
 
@@ -252,14 +248,8 @@ int TextBasedBattle::MoveResolver(
     const Move& move
 ) const {
     int damage = 0;
-    const bool isPhysical = hasCategory(move, MoveCategory::PHYSICAL);
-    const bool isSpecial = hasCategory(move, MoveCategory::SPECIAL);
-
-    if (isPhysical && isSpecial) {
-        cout << "Invalid move configuration for " << move.name
-             << ": move cannot be both PHYSICAL and SPECIAL." << endl;
-        return 0;
-    }
+    const bool isPhysical = move.category == MoveCategory::PHYSICAL;
+    const bool isSpecial = move.category == MoveCategory::SPECIAL;
 
     if (isPhysical) {
         damage = calculatePhysicalDamage(attacker, defender, move);
@@ -269,11 +259,11 @@ int TextBasedBattle::MoveResolver(
         defender.currentHP = max(0, defender.currentHP - damage);
     }
 
-    if (hasCategory(move, MoveCategory::HEAL)) {
+    if (move.category == MoveCategory::HEAL) {
         attacker.currentHP += move.heal;
         attacker.currentHP = min(attacker.calculatedStats.hp, attacker.currentHP);
     }
-    if (hasCategory(move, MoveCategory::STATUS)) {
+    if (move.category == MoveCategory::STATUS) {
 
     }
 
@@ -640,16 +630,15 @@ void TextBasedBattle::startBattle() {
             }
 
             cout << attacker.nickname << " used " << move.name << "!\n";
-            const bool isPhysical = hasCategory(move, MoveCategory::PHYSICAL);
-            const bool isSpecial = hasCategory(move, MoveCategory::SPECIAL);
-            const bool isHeal = hasCategory(move, MoveCategory::HEAL);
-            const bool isStatus = hasCategory(move, MoveCategory::STATUS);
-            const bool invalidDamageConfig = isPhysical && isSpecial;
+            const bool isPhysical = move.category == MoveCategory::PHYSICAL;
+            const bool isSpecial = move.category == MoveCategory::SPECIAL;
+            const bool isHeal = move.category == MoveCategory::HEAL;
+            const bool isStatus = move.category == MoveCategory::STATUS;
             const int hpBeforeHeal = attacker.currentHP;
 
             const int damage = MoveResolver(attacker, defender, move);
 
-            if ((isPhysical || isSpecial) && !invalidDamageConfig) {
+            if (isPhysical || isSpecial) {
                 cout << damage << " damage dealt.\n";
             }
 

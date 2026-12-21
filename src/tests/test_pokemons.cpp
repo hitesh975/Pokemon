@@ -33,14 +33,10 @@ int main() {
     assert(cindercub.learnableMoves[0].moveID == "tackle");
 
     const auto moves = loadMoves("dataset/moves.JSON");
-    const auto hasCategory = [](const Move& move, MoveCategory category) {
-        return std::find(move.categories.begin(), move.categories.end(), category) != move.categories.end();
-    };
-    assert(hasCategory(moves.at("tackle"), MoveCategory::PHYSICAL));
-    assert(!hasCategory(moves.at("tackle"), MoveCategory::SPECIAL));
-    assert(hasCategory(moves.at("ember"), MoveCategory::SPECIAL));
-    assert(hasCategory(moves.at("ember"), MoveCategory::STATUS));
-    assert(hasCategory(moves.at("psychic"), MoveCategory::SPECIAL));
+    assert(moves.at("tackle").category == MoveCategory::PHYSICAL);
+    assert(moves.at("ember").category == MoveCategory::SPECIAL);
+    assert(moves.at("growl").category == MoveCategory::STATUS);
+    assert(moves.at("psychic").category == MoveCategory::SPECIAL);
     assert(moves.at("psychic").effect == MoveEffect::LOWER_SP_DEFENSE);
     assert(moves.at("confusion").volatileStatus == VolatileStatus::CONFUSION);
     assert(moves.at("confuse_ray").volatileStatusChance == 100);

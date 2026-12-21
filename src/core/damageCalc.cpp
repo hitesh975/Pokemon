@@ -2,11 +2,6 @@
 #include "damageCalc.h"
 #include <algorithm>
 
-bool hasCategory(const Move& move, MoveCategory category) {
-    return std::find(move.categories.begin(), move.categories.end(), category)
-           != move.categories.end();
-}
-
 static std::mt19937 generator(std::random_device{}());
 
 double getStageStats(int baseStat, int stage, bool isCritical, bool isAttacker) {
@@ -62,7 +57,7 @@ int damageCalculator(Pokemon& attacker, Pokemon& defender, Move& move, double ef
 
     const int level = std::max(1, attacker.level);
 
-    if (hasCategory(move, MoveCategory::PHYSICAL)) {
+    if (move.category == MoveCategory::PHYSICAL) {
         double attack = std::max(1.0, getStageStats(
             attacker.calculatedStats.attack,
             attacker.attackStage,
@@ -93,7 +88,7 @@ int damageCalculator(Pokemon& attacker, Pokemon& defender, Move& move, double ef
 
         return static_cast<int>(finalDamage);
 
-    } else if (hasCategory(move, MoveCategory::SPECIAL)) {
+    } else if (move.category == MoveCategory::SPECIAL) {
         const double spAtt = std::max(1.0, getStageStats(
             attacker.calculatedStats.spAttack,
             attacker.spAttackStage,

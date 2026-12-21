@@ -3,7 +3,7 @@
     {
       "id": "tackle",
       "name": "Tackle",
-      "categories": ["PHYSICAL"],
+      "category": "PHYSICAL",
       "type": "NORMAL",
       "power": 40,
       "accuracy": 100,
@@ -19,7 +19,7 @@
     {
       "id": "growl",
       "name": "Growl",
-      "categories": ["STATUS"],
+      "category": "STATUS",
       "type": "NORMAL",
       "power": 0,
       "accuracy": 100,
@@ -35,7 +35,7 @@
     {
       "id": "scratch",
       "name": "Scratch",
-      "categories": ["PHYSICAL"],
+      "category": "PHYSICAL",
       "type": "NORMAL",
       "power": 40,
       "accuracy": 100,
@@ -51,7 +51,7 @@
     {
       "id": "ember",
       "name": "Ember",
-      "categories": ["SPECIAL", "STATUS"],
+      "category": "SPECIAL",
       "type": "FIRE",
       "power": 40,
       "accuracy": 100,
@@ -67,7 +67,7 @@
     {
       "id": "fire_fang",
       "name": "Fire Fang",
-      "categories": ["PHYSICAL", "STATUS"],
+      "category": "PHYSICAL",
       "type": "FIRE",
       "power": 65,
       "accuracy": 95,
@@ -83,7 +83,7 @@
     {
       "id": "flamethrower",
       "name": "Flamethrower",
-      "categories": ["SPECIAL", "STATUS"],
+      "category": "SPECIAL",
       "type": "FIRE",
       "power": 90,
       "accuracy": 100,
@@ -99,7 +99,7 @@
     {
       "id": "vine_whip",
       "name": "Vine Whip",
-      "categories": ["PHYSICAL"],
+      "category": "PHYSICAL",
       "type": "GRASS",
       "power": 45,
       "accuracy": 100,
@@ -115,7 +115,7 @@
     {
       "id": "razor_leaf",
       "name": "Razor Leaf",
-      "categories": ["PHYSICAL"],
+      "category": "PHYSICAL",
       "type": "GRASS",
       "power": 55,
       "accuracy": 95,
@@ -131,7 +131,7 @@
     {
       "id": "psychic",
       "name": "Psychic",
-      "categories": ["SPECIAL"],
+      "category": "SPECIAL",
       "type": "PSYCHIC",
       "power": 90,
       "accuracy": 100,
@@ -147,7 +147,7 @@
     {
       "id": "confusion",
       "name": "Confusion",
-      "categories": ["SPECIAL", "STATUS"],
+      "category": "SPECIAL",
       "type": "PSYCHIC",
       "power": 50,
       "accuracy": 100,
@@ -163,7 +163,7 @@
     {
       "id": "water_gun",
       "name": "Water Gun",
-      "categories": ["SPECIAL"],
+      "category": "SPECIAL",
       "type": "WATER",
       "power": 40,
       "accuracy": 100,
@@ -179,7 +179,7 @@
     {
       "id": "bubble_beam",
       "name": "Bubble Beam",
-      "categories": ["SPECIAL"],
+      "category": "SPECIAL",
       "type": "WATER",
       "power": 65,
       "accuracy": 100,
@@ -195,7 +195,7 @@
     {
       "id": "shadow_ball",
       "name": "Shadow Ball",
-      "categories": ["SPECIAL"],
+      "category": "SPECIAL",
       "type": "GHOST",
       "power": 80,
       "accuracy": 100,
@@ -211,7 +211,7 @@
     {
       "id": "lick",
       "name": "Lick",
-      "categories": ["PHYSICAL", "STATUS"],
+      "category": "PHYSICAL",
       "type": "GHOST",
       "power": 30,
       "accuracy": 100,
@@ -227,7 +227,7 @@
     {
       "id": "confuse_ray",
       "name": "Confuse Ray",
-      "categories": ["STATUS"],
+      "category": "STATUS",
       "type": "GHOST",
       "power": 0,
       "accuracy": 100,

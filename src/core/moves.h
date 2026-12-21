@@ -176,7 +176,7 @@ struct LearnableMove {
 struct Move {
     std::string id;
     std::string name;
-    std::vector<MoveCategory> categories;
+    MoveCategory category;
     PokemonType type;
 
     int power;
