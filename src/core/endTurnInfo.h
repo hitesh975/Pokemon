@@ -16,7 +16,7 @@ enum class EndTurnEffectType {
     WHIRLPOOL_ENDED,
     FIRE_ENDED,
     POISON_ENDED,
-    HP_RECOVERY
+    HP_RECOVERY,
 };
 
 struct PokemonEndTurnEffect {

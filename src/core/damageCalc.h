@@ -5,5 +5,5 @@
 
 bool getCrit(const Move& move);
 int GetRandomDamageModifier();
-
-int damageCalculator(Pokemon& attacker, Pokemon& defender, Move& move, double effectiveness);
+bool getCrit(const Move& move);
+int damageCalculator(Pokemon& attacker, Pokemon& defender, const Move& move, double effectiveness, const bool isCritical);

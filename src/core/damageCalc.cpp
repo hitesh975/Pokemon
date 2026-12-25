@@ -51,8 +51,7 @@ int GetRandomDamageModifier() {
 
 
 
-int damageCalculator(Pokemon& attacker, Pokemon& defender, Move& move, double effectiveness) {
-    const bool isCritical = getCrit(move);
+int damageCalculator(Pokemon& attacker, Pokemon& defender, Move& move, double effectiveness, const bool isCritical) {
     const double critMultiplier = isCritical ? 1.5 : 1.0;
 
     const int level = std::max(1, attacker.level);
