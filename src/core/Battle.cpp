@@ -181,6 +181,11 @@ void Battle::GenerateTurnEvents(
             battleLog.push_back(missEvent);
         }
         else {
+            if (move.heal > 0) {
+                BattleEvent healEvent;
+                healEvent.type = BattleEventType::HP_RECOVERY;
+                healEvent.message = attacker.nickname + "recovered HP!";
+            }
             if (effectiveness != 1.0) {
                 BattleEvent typeEffectEvent;
 

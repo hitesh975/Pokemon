@@ -17,14 +17,14 @@ battleInstance::battleInstance(
 void battleInstance::player1Turn(
     const Move& move, const Item& item
 ) {
+    std::uniform_int_distribution<> dist(1, 100);
+    int randomNumber = dist(gen);
     if (!move.name.empty()) {
         if (move.power > 0) {
 
-            std::uniform_int_distribution<> dist(1, 100);
-            int randomNumber = dist(gen);
 
             if (randomNumber < move.accuracy) {
-                bool isMissed = false; //report to battle.cpp
+                const bool isMissed = false; //report to battle.cpp
                 const bool isCrit = getCrit(move); // report to battle.cpp
                 const double typeEffectiveness = TypeEffectivenessCalculator(move, player2Party[player2ActiveIndex]);
 
@@ -42,7 +42,17 @@ void battleInstance::player1Turn(
             }
 
         } else if (move.heal > 0) {
+            if (randomNumber < move.accuracy) {
+                const bool isMissed = false;              //report
+                const bool isCrit = false;                //report
+                const double typeEffectiveness = 1.0;     //report
 
+                const double heal = player1Party[player1ActiveIndex].currentHP * move.heal;
+                int finalHeal = static_cast<int>(heal);
+                player1Party[player1ActiveIndex].currentHP += finalHeal;
+                
+
+            }
         }
     }
 }
