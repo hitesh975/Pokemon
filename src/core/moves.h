@@ -1,8 +1,10 @@
+
 #pragma once
 
 #include <stdexcept>
 #include <string>
 #include <vector>
+#include <unordered_map>
 
 enum class MoveCategory {
     PHYSICAL,
@@ -18,10 +20,6 @@ enum class MoveEffect {
     SLEEP,
     FREEZE,
     POISON,
-    LOWER_ATTACK,
-    LOWER_SP_DEFENSE,
-    LOWER_SPEED,
-    HIGH_CRITICAL
 };
 
 enum class VolatileStatus {
@@ -29,19 +27,22 @@ enum class VolatileStatus {
     NONE,
     CONFUSION,
     DROWSY,
-    BIND, //4-5 turns
+    BIND,
     CANT_ESCAPE,
     CURSED,
-    EMBARGO, //cannot use held item for 5 turns
+    EMBARGO,
     ENCORE,
     FLINCH,
     FUTURE_ATTACK,
     IDENTIFIED,
-    LEECH_SEED, //skull emoji
+    LEECH_SEED,
     LOCKED_ON,
     MOVE_DISABLED,
     NIGHTMARE,
     TAUNTED,
+    LOWER_ATTACK,
+    LOWER_SP_DEFENSE,
+    LOWER_SPEED,
 
     //opposite side
     SPIKES,
@@ -55,7 +56,7 @@ enum class VolatileStatus {
     DESTINY_BOUND,
     ELECTRIC_BOOST,
     FLASH_FIRE,
-    INGRAINED, //skul emoji
+    INGRAINED,
     LASER_FOCUS,
     MINIMIZED,
     RAMPAGING,
@@ -66,10 +67,11 @@ enum class VolatileStatus {
     SUBMERGED,
     UNDERGROUND,
     UPROAR,
+    HIGH_CRITICAL,
 
     //user side
     LIGHT_SCREEN,
-    AURORA_VIEL,
+    AURORA_VEIL,
     REFLECT,
     SAFEGUARD,
     TAILWIND,
@@ -78,10 +80,9 @@ enum class VolatileStatus {
     FAIRY_LOCKED,
     JAW_LOCK,
     TRICK_ROOM,
-    WONDER_ROOM,
+    WONDER_ROOM
 
     //status that dont change til withdrawn
-
 };
 
 // Pokemon types
@@ -115,29 +116,85 @@ inline MoveCategory stringToMoveCategory(const std::string& categoryStr) {
         return MoveCategory::STATUS;
     } else if (categoryStr == "HEAL") {
         return MoveCategory::HEAL;
-    } 
+    }
+
     throw std::invalid_argument("Invalid move category: " + categoryStr);
 }
 
-inline MoveEffect stringToMoveEffect(const std::string& effectStr) {
-    if (effectStr == "NONE") return MoveEffect::NONE;
-    else if (effectStr == "BURN") return MoveEffect::BURN;
-    else if (effectStr == "PARALYZE") return MoveEffect::PARALYZE;
-    else if (effectStr == "SLEEP") return MoveEffect::SLEEP;
-    else if (effectStr == "POISON") return MoveEffect::POISON;
-    else if (effectStr == "FREEZE") return MoveEffect::FREEZE;
-    else if (effectStr == "LOWER_ATTACK") return MoveEffect::LOWER_ATTACK;
-    else if (effectStr == "LOWER_SP_DEFENSE") return MoveEffect::LOWER_SP_DEFENSE;
-    else if (effectStr == "LOWER_SPEED") return MoveEffect::LOWER_SPEED;
-    else if (effectStr == "HIGH_CRITICAL") return MoveEffect::HIGH_CRITICAL;
+inline MoveEffect stringToMoveEffect(const std::string& statusStr) {
+    if (statusStr == "NONE") return MoveEffect::NONE;
+    else if (statusStr == "BURN") return MoveEffect::BURN;
+    else if (statusStr == "PARALYZE") return MoveEffect::PARALYZE;
+    else if (statusStr == "SLEEP") return MoveEffect::SLEEP;
+    else if (statusStr == "POISON") return MoveEffect::POISON;
+    else if (statusStr == "FREEZE") return MoveEffect::FREEZE;
 
-    throw std::invalid_argument("Invalid move effect: " + effectStr);
+    throw std::invalid_argument("Invalid move effect: " + statusStr);
 }
 
 inline VolatileStatus stringToVolatileStatus(const std::string& statusStr) {
-    if (statusStr == "NONE") return VolatileStatus::NONE;
-    else if (statusStr == "CONFUSION") return VolatileStatus::CONFUSION;
-    else if (statusStr == "DROWSY") return VolatileStatus::DROWSY;
+
+    static const std::unordered_map<std::string, VolatileStatus> statusMap = {
+        {"NONE", VolatileStatus::NONE},
+        {"CONFUSION", VolatileStatus::CONFUSION},
+        {"DROWSY", VolatileStatus::DROWSY},
+        {"BIND", VolatileStatus::BIND},
+        {"CANT_ESCAPE", VolatileStatus::CANT_ESCAPE},
+        {"CURSED", VolatileStatus::CURSED},
+        {"EMBARGO", VolatileStatus::EMBARGO},
+        {"ENCORE", VolatileStatus::ENCORE},
+        {"FLINCH", VolatileStatus::FLINCH},
+        {"FUTURE_ATTACK", VolatileStatus::FUTURE_ATTACK},
+        {"IDENTIFIED", VolatileStatus::IDENTIFIED},
+        {"LEECH_SEED", VolatileStatus::LEECH_SEED},
+        {"LOCKED_ON", VolatileStatus::LOCKED_ON},
+        {"MOVE_DISABLED", VolatileStatus::MOVE_DISABLED},
+        {"NIGHTMARE", VolatileStatus::NIGHTMARE},
+        {"TAUNTED", VolatileStatus::TAUNTED},
+        {"LOWER_ATTACK", VolatileStatus::LOWER_ATTACK},
+        {"LOWER_SP_DEFENSE", VolatileStatus::LOWER_SP_DEFENSE},
+        {"LOWER_SPEED", VolatileStatus::LOWER_SPEED},
+
+        {"SPIKES", VolatileStatus::SPIKES},
+        {"STEALTH_ROCK", VolatileStatus::STEALTH_ROCK},
+        {"TOXIC_SPIKES", VolatileStatus::TOXIC_SPIKES},
+        {"STICKY_WEBS", VolatileStatus::STICKY_WEBS},
+
+        {"CHARGING", VolatileStatus::CHARGING},
+        {"CRITICAL_HIT_RATIO_BOOST", VolatileStatus::CRITICAL_HIT_RATIO_BOOST},
+        {"DESTINY_BOUND", VolatileStatus::DESTINY_BOUND},
+        {"ELECTRIC_BOOST", VolatileStatus::ELECTRIC_BOOST},
+        {"FLASH_FIRE", VolatileStatus::FLASH_FIRE},
+        {"INGRAINED", VolatileStatus::INGRAINED},
+        {"LASER_FOCUS", VolatileStatus::LASER_FOCUS},
+        {"MINIMIZED", VolatileStatus::MINIMIZED},
+        {"RAMPAGING", VolatileStatus::RAMPAGING},
+        {"RECHARGING", VolatileStatus::RECHARGING},
+        {"SEALING_OFF", VolatileStatus::SEALING_OFF},
+        {"SKY_HIGH", VolatileStatus::SKY_HIGH},
+        {"STOCKPILING", VolatileStatus::STOCKPILING},
+        {"SUBMERGED", VolatileStatus::SUBMERGED},
+        {"UNDERGROUND", VolatileStatus::UNDERGROUND},
+        {"UPROAR", VolatileStatus::UPROAR},
+        {"HIGH_CRITICAL", VolatileStatus::HIGH_CRITICAL},
+
+        {"LIGHT_SCREEN", VolatileStatus::LIGHT_SCREEN},
+        {"AURORA_VIEL", VolatileStatus::AURORA_VEIL},
+        {"REFLECT", VolatileStatus::REFLECT},
+        {"SAFEGUARD", VolatileStatus::SAFEGUARD},
+        {"TAILWIND", VolatileStatus::TAILWIND},
+
+        {"FAIRY_LOCKED", VolatileStatus::FAIRY_LOCKED},
+        {"JAW_LOCK", VolatileStatus::JAW_LOCK},
+        {"TRICK_ROOM", VolatileStatus::TRICK_ROOM},
+        {"WONDER_ROOM", VolatileStatus::WONDER_ROOM}
+    };
+
+    auto it = statusMap.find(statusStr);
+
+    if (it != statusMap.end()) {
+        return it->second;
+    }
 
     throw std::invalid_argument("Invalid volatile status: " + statusStr);
 }
@@ -191,5 +248,3 @@ struct Move {
 
     std::string followUpMessage;
 };
-
-

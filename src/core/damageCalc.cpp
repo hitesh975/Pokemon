@@ -37,7 +37,7 @@ double GetSTAB(const Pokemon& pokemon, const Move& move) {
 
 bool getCrit(const Move& move) {
     const int critDenominator =
-        move.effect == MoveEffect::HIGH_CRITICAL ? 8 : 24;
+        move.volatileStatus == VolatileStatus::HIGH_CRITICAL ? 8 : 24;
 
     std::uniform_int_distribution<int> distribution(1, critDenominator);
 
