@@ -2,6 +2,8 @@
 #include "typeEffectiveness.h"
 #include "damageCalc.h"
 #include <random>
+#include "moves.h"
+#include <algorithm>
 
 std::random_device rd;
 std::mt19937 gen(rd());
@@ -20,10 +22,22 @@ void battleInstance::player1Turn(
     std::uniform_int_distribution<> dist(1, 100);
     int randomNumber = dist(gen);
     if (!move.name.empty()) {
-        if (move.power > 0) {
+        if (move.category == MoveCategory::PHYSICAL || move.category == MoveCategory::SPECIAL) {
 
+            
 
             if (randomNumber < move.accuracy) {
+
+                if (find(
+                    player2Party[player2ActiveIndex].types.begin(),
+                    player2Party[player2ActiveIndex].types.end(),
+                    PokemonType::GHOST
+                    ) != player2Party[player2ActiveIndex].types.end()) {
+                        const bool isMissed = false;                //report
+                        const bool isCrit = false;                  //report
+                        const bool isFaintedThisTurn = false;       //report
+                        return;
+                }
                 const bool isMissed = false; //report to battle.cpp
                 const bool isCrit = getCrit(move); // report to battle.cpp
                 const double typeEffectiveness = TypeEffectivenessCalculator(move, player2Party[player2ActiveIndex]);
@@ -41,7 +55,8 @@ void battleInstance::player1Turn(
                 
             }
 
-        } else if (move.heal > 0) {
+        } 
+        if (move.category == MoveCategory::HEAL) {
             if (randomNumber < move.accuracy) {
                 const bool isMissed = false;              //report
                 const bool isCrit = false;                //report
@@ -51,8 +66,8 @@ void battleInstance::player1Turn(
                 int finalHeal = static_cast<int>(heal);
                 player1Party[player1ActiveIndex].currentHP += finalHeal;
                 
-
             }
-        }
+        } 
+        if (move.effect != MoveEffect::NONE) {}
     }
 }

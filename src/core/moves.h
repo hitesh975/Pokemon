@@ -8,7 +8,7 @@ enum class MoveCategory {
     PHYSICAL,
     SPECIAL,
     STATUS,
-    HEAL
+    HEAL,
 };
 
 enum class MoveEffect {
@@ -115,8 +115,7 @@ inline MoveCategory stringToMoveCategory(const std::string& categoryStr) {
         return MoveCategory::STATUS;
     } else if (categoryStr == "HEAL") {
         return MoveCategory::HEAL;
-    }
-
+    } 
     throw std::invalid_argument("Invalid move category: " + categoryStr);
 }
 

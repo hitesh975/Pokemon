@@ -87,7 +87,7 @@ int damageCalculator(Pokemon& attacker, Pokemon& defender, Move& move, double ef
 
         return static_cast<int>(finalDamage);
 
-    } else if (move.category == MoveCategory::SPECIAL) {
+    } else if (move.category == MoveCategory::SPECIAL || move.category == MoveCategory::PHYSICAL) {
         const double spAtt = std::max(1.0, getStageStats(
             attacker.calculatedStats.spAttack,
             attacker.spAttackStage,
@@ -113,7 +113,9 @@ int damageCalculator(Pokemon& attacker, Pokemon& defender, Move& move, double ef
             * GetRandomDamageModifier() / 100.0;
 
         return static_cast<int>(finalDamage);
-    } else {
+    } else if (move.category == MoveCategory::STATUS) {
+        
+    }  else {
         return 0;
-    }  
+    }
 }
